@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ht">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaye Dedikas • Sen Valentin & Zanmitay ESIH</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* PALÈT KOULÈ : BIWO ESKOLÈ, SEN VALENTIN & SCRAPBOOK ZANMITAY */
+        --desk-bg: #f9f5f0;
+        --desk-grain: rgba(180, 83, 9, 0.03);
+        
+        --paper-bg: #fefcf8;
+        --paper-edge: #f5eedf;
+        --paper-shadow: 
+          0 2px 4px rgba(76, 5, 25, 0.03),
+          0 12px 28px rgba(76, 5, 25, 0.08),
+          0 28px 60px rgba(76, 5, 25, 0.07);
+        
+        --rule-line: #cfdded;
+        --rule-line-active: #b6cde3;
+        --margin-red: #f43f5e;
+        --margin-red-faint: rgba(244, 63, 94, 0.45);
+        
+        --ink-navy: #1e293b;
+        --ink-burgundy: #4c0519;
+        --ink-rose: #be123c;
+        --ink-subtle: #64748b;
+        --ink-muted: #881337;
+        
+        --accent-rose: #f43f5e;
+        --accent-peach: #fb923c;
+        --accent-lavender: #a855f7;
+        --accent-gold: #d97706;
+        --accent-gold-light: #fbbf24;
+        
+        --line-height-grid: 36px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      ::selection {
+        background-color: #f43f5e;
+        color: #ffffff;
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fdf2f4;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #fda4af;
+        border-radius: 6px;
+        border: 2px solid #fdf2f4;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #fb7185;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--desk-bg);
+        background-image: 
+          radial-gradient(circle at 15% 15%, rgba(254, 205, 211, 0.55), transparent 45%),
+          radial-gradient(circle at 85% 20%, rgba(254, 215, 170, 0.45), transparent 40%),
+          radial-gradient(circle at 50% 80%, rgba(243, 232, 255, 0.6), transparent 50%),
+          radial-gradient(circle at 85% 85%, rgba(255, 228, 230, 0.5), transparent 45%);
+        color: var(--ink-navy);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 40px 16px 60px 16px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* TOIL VIVAN : PETAL FLÈ, ZETWAL & KÈ AN PAPYE */
+      #ambianceCanvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* KONTÈNÈ PRENSIPAL */
+      .page-wrapper {
+        width: 100%;
+        max-width: 1080px;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* SEKSYON AKWÒCH (HERO) */
+      header.hero-section {
+        text-align: center;
+        max-width: 760px;
+        margin-bottom: 38px;
+        position: relative;
+      }
+
+      .badge-capsule {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff;
+        border: 1px solid rgba(244, 63, 94, 0.25);
+        color: var(--ink-rose);
+        padding: 8px 18px;
+        border-radius: 9999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08);
+      }
+
+      .badge-capsule svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--accent-rose);
+        animation: heartThrob 2s ease-in-out infinite;
+      }
+
+      @keyframes heartThrob {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.18); }
+      }
+
+      .hero-title {
+        font-family: 'Fraunces', serif;
+        font-size: clamp(2.15rem, 5.5vw, 3.25rem);
+        font-weight: 600;
+        line-height: 1.18;
+        letter-spacing: -0.015em;
+        color: var(--ink-burgundy);
+        margin-bottom: 16px;
+      }
+
+      .hero-title .quote-mark {
+        font-family: 'Caveat', cursive;
+        color: var(--accent-rose);
+        font-size: 1.2em;
+        vertical-align: -0.05em;
+      }
+
+      .hero-title .highlight-cursive {
+        font-family: 'Caveat', cursive;
+        font-size: 1.16em;
+        font-weight: 700;
+        color: var(--accent-rose);
+        display: inline-block;
+        transform: rotate(-1.5deg);
+        position: relative;
+      }
+
+      .hero-title .highlight-cursive::after {
+        content: '';
+        position: absolute;
+        bottom: 2px;
+        left: -4px;
+        right: -4px;
+        height: 8px;
+        background: rgba(251, 113, 133, 0.28);
+        border-radius: 4px;
+        z-index: -1;
+        transform: rotate(-1deg);
+      }
+
+      .hero-subtitle {
+        font-size: 1.08rem;
+        line-height: 1.65;
+        color: #4b5563;
+        font-weight: 500;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+
+      .hero-subtitle em {
+        font-family: 'Caveat', cursive;
+        font-size: 1.35rem;
+        color: var(--ink-burgundy);
+        font-style: normal;
+        font-weight: 700;
+      }
+
+      /* DISPOZISYON BIWO A : KAYE AK PLIM */
+      .desk-workspace {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 32px;
+        position: relative;
+        margin-bottom: 30px;
+      }
+
+      /* FÈY KAYE ESKOLÈ A */
+      .notebook-sheet {
+        flex: 1;
+        max-width: 720px;
+        background-color: var(--paper-bg);
+        border-radius: 8px;
+        position: relative;
+        box-shadow: var(--paper-shadow);
+        border: 1px solid var(--paper-edge);
+        padding: 50px 36px 42px 76px;
+        overflow: visible;
+        transform: rotate(-0.25deg);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .notebook-sheet:hover {
+        transform: rotate(0deg);
+        box-shadow: 
+          0 4px 8px rgba(76, 5, 25, 0.04),
+          0 16px 36px rgba(76, 5, 25, 0.1),
+          0 32px 70px rgba(76, 5, 25, 0.08);
+      }
+
+      /* LIY BLE ESKOLÈ HORIZONTAL YO */
+      .notebook-sheet::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 35px,
+          var(--rule-line) 35px,
+          var(--rule-line) 36px
+        );
+        background-size: 100% 36px;
+        pointer-events: none;
+        border-radius: 8px;
+        opacity: 0.85;
+      }
+
+      /* MAJ WOUJ VÈTIKAL KAYE A */
+      .notebook-margin-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 64px;
+        width: 2px;
+        background-color: var(--margin-red-faint);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      /* TWOU PÈFORASYON KLASÈ YO */
+      .binder-holes {
+        position: absolute;
+        left: 20px;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        padding: 60px 0;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .binder-hole {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ded6c9;
+        box-shadow: 
+          inset 2px 2px 4px rgba(0, 0, 0, 0.35),
+          0 1px 1px rgba(255, 255, 255, 0.8);
+      }
+
+      /* TIKET KOLE (WASHI TAPE) SOU KWEN YO */
+      .washi-tape {
+        position: absolute;
+        width: 110px;
+        height: 32px;
+        pointer-events: none;
+        z-index: 4;
+        opacity: 0.85;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+      }
+
+      .washi-tape-left {
+        top: -14px;
+        left: -20px;
+        transform: rotate(-14deg);
+        background: repeating-linear-gradient(
+          -45deg,
+          rgba(251, 113, 133, 0.65),
+          rgba(251, 113, 133, 0.65) 10px,
+          rgba(253, 164, 175, 0.65) 10px,
+          rgba(253, 164, 175, 0.65) 20px
+        );
+        clip-path: polygon(4% 0%, 96% 0%, 100% 50%, 96% 100%, 4% 100%, 0% 50%);
+      }
+
+      .washi-tape-right {
+        top: -12px;
+        right: -16px;
+        transform: rotate(18deg);
+        background: repeating-linear-gradient(
+          45deg,
+          rgba(251, 191, 36, 0.65),
+          rgba(251, 191, 36, 0.65) 8px,
+          rgba(254, 240, 138, 0.65) 8px,
+          rgba(254, 240, 138, 0.65) 16px
+        );
+        clip-path: polygon(0% 0%, 96% 0%, 100% 50%, 96% 100%, 0% 100%, 4% 50%);
+      }
+
+      /* TIMB POSTAL VINTAJ LA */
+      .scrapbook-postage-stamp {
+        position: absolute;
+        top: 22px;
+        right: 28px;
+        width: 76px;
+        height: 90px;
+        background: #fff;
+        border: 2px dashed #f43f5e;
+        border-radius: 4px;
+        padding: 5px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(6deg);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      .stamp-inner-art {
+        width: 100%;
+        height: 100%;
+        background: #fff1f2;
+        border: 1px solid rgba(244, 63, 94, 0.3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Caveat', cursive;
+        color: var(--ink-burgundy);
+        font-size: 0.74rem;
+        text-align: center;
+        line-height: 1.1;
+      }
+
+      .stamp-inner-art svg {
+        width: 22px;
+        height: 22px;
+        fill: var(--accent-rose);
+        margin-bottom: 2px;
+      }
+
+      .stamp-postmark-waves {
+        position: absolute;
+        right: -24px;
+        bottom: -10px;
+        width: 65px;
+        height: 38px;
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      /* TI DESEN AK FLÈCH SOU BÒ */
+      .margin-doodle {
+        position: absolute;
+        pointer-events: none;
+        z-index: 3;
+        opacity: 0.75;
+      }
+
+      .doodle-arrow-prompt {
+        bottom: 120px;
+        left: -32px;
+        transform: rotate(-10deg);
+        font-family: 'Caveat', cursive;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--accent-rose);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* AN-TÈT ESKOLÈ KAYE A */
+      .notebook-meta-header {
+        position: relative;
+        z-index: 3;
+        margin-bottom: 24px;
+        padding-bottom: 14px;
+        border-bottom: 1px dashed rgba(207, 221, 237, 0.9);
+      }
+
+      .notebook-school-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-family: 'Caveat', cursive;
+        font-size: 1.28rem;
+        font-weight: 600;
+        color: var(--ink-burgundy);
+      }
+
+      .notebook-school-title {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--ink-burgundy);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .notebook-school-title span.star-doodle {
+        color: var(--accent-gold);
+      }
+
+      .notebook-meta-chips {
+        display: flex;
+        gap: 14px;
+        font-size: 1.15rem;
+        color: #4b5563;
+      }
+
+      .notebook-meta-chips span b {
+        color: var(--ink-rose);
+        font-weight: 700;
+      }
+
+      /* SELEKSYON KATEGORI DEDIKAS LA */
+      .category-selection-area {
+        position: relative;
+        z-index: 3;
+        margin-bottom: 22px;
+      }
+
+      .category-section-label {
+        font-family: 'Caveat', cursive;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--ink-burgundy);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .category-tabs-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .category-tab-btn {
+        position: relative;
+      }
+
+      .category-tab-btn input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .category-tab-btn label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        background: #ffffff;
+        border: 1px solid rgba(207, 221, 237, 0.95);
+        border-radius: 9999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #475569;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        user-select: none;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+
+      .category-tab-btn label:hover {
+        background: #fff8f9;
+        border-color: var(--accent-rose);
+        color: var(--ink-burgundy);
+        transform: translateY(-1px);
+      }
+
+      .category-tab-btn input[type="radio"]:checked + label {
+        background: var(--ink-burgundy);
+        border-color: var(--ink-burgundy);
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(76, 5, 25, 0.25);
+        transform: translateY(-1px);
+      }
+
+      .category-tab-btn input[type="radio"]:focus-visible + label {
+        outline: 2px solid var(--accent-rose);
+        outline-offset: 2px;
+      }
+
+      /* CHAN DESTINATÈ « POU : » SOU LIY LA */
+      .lined-field-group {
+        position: relative;
+        z-index: 3;
+        margin-bottom: 18px;
+      }
+
+      .recipient-line-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid var(--rule-line-active);
+        padding-bottom: 6px;
+      }
+
+      .lined-field-prompt {
+        font-family: 'Caveat', cursive;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--accent-rose);
+        white-space: nowrap;
+      }
+
+      .lined-field-input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        outline: none;
+        font-family: 'Caveat', cursive;
+        font-size: 1.42rem;
+        font-weight: 600;
+        color: var(--ink-navy);
+        line-height: 1.2;
+        padding: 2px 4px;
+      }
+
+      .lined-field-input::placeholder {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 400;
+        font-style: italic;
+        color: #94a3b8;
+      }
+
+      /* TI IDE RAPID (TI POST-IT ANBA A) */
+      .prompts-snippet-row {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .prompt-snippet-btn {
+        background: rgba(254, 240, 138, 0.45);
+        border: 1px dashed rgba(217, 119, 6, 0.4);
+        border-radius: 6px;
+        padding: 5px 11px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #78350f;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.18s ease;
+        user-select: none;
+      }
+
+      .prompt-snippet-btn:hover {
+        background: rgba(254, 240, 138, 0.85);
+        border-color: #d97706;
+        transform: translateY(-1px) rotate(-0.5deg);
+        box-shadow: 0 2px 6px rgba(180, 83, 9, 0.12);
+      }
+
+      /* ZÒN EKRI MESAJ LA DIRÈKTEMAN SOU LIGN YO */
+      .notebook-writing-area {
+        position: relative;
+        z-index: 3;
+        margin-bottom: 20px;
+      }
+
+      textarea#message {
+        width: 100%;
+        min-height: 216px;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--ink-navy);
+        font-family: 'Caveat', cursive;
+        font-size: 1.45rem;
+        font-weight: 600;
+        line-height: var(--line-height-grid);
+        padding: 4px 6px 36px 6px;
+        resize: none;
+        box-sizing: border-box;
+      }
+
+      textarea#message::placeholder {
+        font-family: 'Caveat', cursive;
+        font-size: 1.35rem;
+        font-style: italic;
+        color: #94a3b8;
+        line-height: var(--line-height-grid);
+      }
+
+      textarea#message:focus {
+        outline: none;
+      }
+
+      /* KONTÈ MO NAN KWEN AN */
+      .handwritten-counter {
+        position: absolute;
+        bottom: 8px;
+        right: 12px;
+        font-family: 'Caveat', cursive;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--ink-subtle);
+        pointer-events: none;
+      }
+
+      .handwritten-counter.limit-warning {
+        color: var(--accent-rose);
+        font-weight: 700;
+      }
+
+      /* SIYATI, ANONIMA & KONSÈY SEKIRITE */
+      .notebook-bottom-controls {
+        position: relative;
+        z-index: 3;
+        padding-top: 16px;
+        border-top: 1px dashed rgba(207, 221, 237, 0.9);
+      }
+
+      .sender-identity-section {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .anonymity-toggles-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .anonymity-radio-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        background: #ffffff;
+        border: 1px solid rgba(207, 221, 237, 0.95);
+        border-radius: 9999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #475569;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        user-select: none;
+      }
+
+      .anonymity-radio-label:hover {
+        border-color: var(--accent-rose);
+        background: #fff8f9;
+      }
+
+      input[type="radio"]:checked + .anonymity-radio-label {
+        background: #fff1f2;
+        border-color: var(--accent-rose);
+        color: var(--ink-burgundy);
+        font-weight: 700;
+        box-shadow: 0 2px 6px rgba(244, 63, 94, 0.12);
+      }
+
+      .name-input-wrapper {
+        transition: max-height 0.25s ease, opacity 0.25s ease;
+        max-height: 80px;
+        opacity: 1;
+        overflow: hidden;
+      }
+
+      .name-input-wrapper.hidden {
+        max-height: 0;
+        opacity: 0;
+        margin: 0;
+        pointer-events: none;
+      }
+
+      /* TI NÒT POST-IT POU RASIWRE MOUN YO SOU ANONIMA A */
+      .privacy-postit-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: rgba(254, 243, 199, 0.45);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.84rem;
+        line-height: 1.45;
+        color: #78350f;
+        margin-bottom: 24px;
+      }
+
+      .privacy-postit-note svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        color: #d97706;
+        margin-top: 1px;
+      }
+
+      /* BOUTON TIMB LA */
+      .submit-stamp-wrapper {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 16px;
+      }
+
+      button#shareBtn {
+        background: linear-gradient(135deg, #e11d48 0%, #be123c 60%, #881337 100%);
+        color: #ffffff;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+          0 4px 6px rgba(190, 18, 60, 0.2),
+          0 10px 22px rgba(190, 18, 60, 0.35);
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        user-select: none;
+      }
+
+      button#shareBtn::before {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        right: 2px;
+        bottom: 2px;
+        border: 1px dashed rgba(255, 255, 255, 0.4);
+        border-radius: 10px;
+        pointer-events: none;
+      }
+
+      button#shareBtn:hover:not(:disabled) {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 
+          0 6px 12px rgba(190, 18, 60, 0.25),
+          0 14px 28px rgba(190, 18, 60, 0.45);
+      }
+
+      button#shareBtn:active:not(:disabled) {
+        transform: translateY(0) scale(0.99);
+      }
+
+      button#shareBtn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      /* TI WOU CHAJMAN (SPINNER) */
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: spin 0.75s linear infinite;
+        display: none;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* BANÈ SIKSÈ */
+      .success-toast-banner {
+        display: none;
+        margin-top: 20px;
+        background: #ecfdf5;
+        border: 1px solid #6ee7b7;
+        border-radius: 10px;
+        padding: 14px 18px;
+        color: #065f46;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-align: center;
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+        animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .success-toast-banner.visible {
+        display: block;
+      }
+
+      @keyframes slideUpFade {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .shake-field {
+        animation: shake 0.4s ease-in-out;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20%, 60% { transform: translateX(-6px); }
+        40%, 80% { transform: translateX(6px); }
+      }
+
+      /* PLIM LA SOU KOTE A */
+      .pen-stand-aside {
+        width: 80px;
+        position: relative;
+        align-self: center;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .fountain-pen-svg {
+        width: 60px;
+        height: auto;
+        max-height: 440px;
+        filter: drop-shadow(14px 18px 18px rgba(76, 5, 25, 0.22));
+        transform: rotate(-14deg);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .notebook-sheet:hover + .pen-stand-aside .fountain-pen-svg {
+        transform: rotate(-10deg) translateY(-4px);
+      }
+
+      /* PIYE PAJ LA */
+      footer.page-footer {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #64748b;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        z-index: 3;
+      }
+
+      footer.page-footer a {
+        color: var(--accent-rose);
+        text-decoration: none;
+        font-weight: 700;
+        transition: color 0.2s ease;
+      }
+
+      footer.page-footer a:hover {
+        color: var(--ink-burgundy);
+        text-decoration: underline;
+      }
+
+      .footer-tagline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.84rem;
+      }
+
+      /* REDUCED MOTION */
+      @media (prefers-reduced-motion: reduce) {
+        *, ::before, ::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        #ambianceCanvas {
+          display: none !important;
+        }
+      }
+
+      /* RESPONSIVITE SOU SMARTPHONE AK TABLÈT */
+      @media (max-width: 900px) {
+        .desk-workspace {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .pen-stand-aside {
+          order: -1;
+          width: 100%;
+          height: 60px;
+          margin-bottom: -15px;
+          justify-content: center;
+        }
+
+        .fountain-pen-svg {
+          transform: rotate(82deg);
+          max-height: 280px;
+          width: 38px;
+        }
+
+        .notebook-sheet:hover + .pen-stand-aside .fountain-pen-svg {
+          transform: rotate(82deg);
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 24px 10px 40px 10px;
+        }
+
+        .notebook-sheet {
+          padding: 44px 18px 32px 54px;
+        }
+
+        .notebook-margin-line {
+          left: 44px;
+        }
+
+        .binder-holes {
+          left: 12px;
+          padding: 40px 0;
+        }
+
+        .binder-hole {
+          width: 14px;
+          height: 14px;
+        }
+
+        .scrapbook-postage-stamp {
+          width: 62px;
+          height: 74px;
+          top: 14px;
+          right: 14px;
+        }
+
+        .hero-title {
+          font-size: 1.85rem;
+        }
+
+        .hero-subtitle {
+          font-size: 0.98rem;
+        }
+
+        .washi-tape {
+          width: 80px;
+          height: 24px;
+        }
+
+        .doodle-arrow-prompt {
+          display: none;
+        }
+
+        .submit-stamp-wrapper {
+          justify-content: stretch;
+        }
+
+        button#shareBtn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOIL VIVAN : PETAL FLÈ, ZETWAL AK KÈ AN PAPYE -->
+    <canvas id="ambianceCanvas" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper">
+      <!-- AN-TÈT & AKWÒCH ÉMOSYONÈL (AN KREYÒL AYISYEN) -->
+      <header class="hero-section">
+        <div class="badge-capsule">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>Kanpis ESIH • Kaye Sen Valentin 2026</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="quote-mark">« </span>Pa kite pawòl yo <span class="highlight-cursive">rete nan kè w</span>.<span class="quote-mark"> »</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Yon deklarasyon cho, yon bèl ti mo pou yon bon zanmi, yon sekrè dous oswa jis yon ti lanmou pou tèt pa w... <em>Lage kò w, pale ak tout kè w!</em>
+        </p>
+      </header>
+
+      <!-- ESPAS TRAVAY LA : FÈY KAYE ESKOLÈ & PLIM DORE -->
+      <main class="desk-workspace">
+        <!-- FÈY KAYE A -->
+        <article class="notebook-sheet" id="notebookPaper">
+          <!-- TIKÈT WASHI TAPE -->
+          <div class="washi-tape washi-tape-left" aria-hidden="true"></div>
+          <div class="washi-tape washi-tape-right" aria-hidden="true"></div>
+
+          <!-- MAJ WOUJ ESKOLÈ A -->
+          <div class="notebook-margin-line" aria-hidden="true"></div>
+
+          <!-- TWOU KLASÈ A -->
+          <div class="binder-holes" aria-hidden="true">
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+            <div class="binder-hole"></div>
+          </div>
+
+          <!-- TIMB POSTAL VINTAJ LA -->
+          <div class="scrapbook-postage-stamp" aria-hidden="true">
+            <div class="stamp-inner-art">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span>14 FEV</span>
+              <span>ESIH 2026</span>
+            </div>
+            <!-- Ondilasyon lapòs -->
+            <svg class="stamp-postmark-waves" viewBox="0 0 70 30" fill="none" stroke="#be123c" stroke-width="1.2">
+              <path d="M0,8 Q15,0 30,8 T60,8" />
+              <path d="M0,15 Q15,7 30,15 T60,15" />
+              <path d="M0,22 Q15,14 30,22 T60,22" />
+            </svg>
+          </div>
+
+          <!-- DESEN SOU BÒ MAJ LA -->
+          <div class="margin-doodle doodle-arrow-prompt" aria-hidden="true">
+            <span>Ekri la a ✎</span>
+          </div>
+
+          <!-- AN-TÈT ESKOLÈ -->
+          <section class="notebook-meta-header">
+            <div class="notebook-school-row">
+              <div class="notebook-school-title">
+                <span>Kaye Dedikas & Bèl Zanmitay</span>
+                <span class="star-doodle">✦</span>
+              </div>
+              <div class="notebook-meta-chips">
+                <span>Dat : <b>14 Fevriye</b></span>
+                <span>Imè : <b>Kè kontan, tèt poze ☀️</b></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- FÒMILÈ DEDIKAS LA -->
+          <form id="dedicationForm" onsubmit="return false;">
+            <!-- SÈLEKSYON KATEGORI DEDIKAS LA -->
+            <div class="category-selection-area">
+              <div class="category-section-label">
+                <span>Chwazi ki kalite bèl mo w ap voye :</span>
+              </div>
+              <div class="category-tabs-grid" role="radiogroup" aria-label="Kategori dedikas la">
+                <div class="category-tab-btn">
+                  <input type="radio" id="cat-crush" name="category" value="Kout Foud" checked />
+                  <label for="cat-crush">💌 Kout Foud (Crush)</label>
+                </div>
+                <div class="category-tab-btn">
+                  <input type="radio" id="cat-friend" name="category" value="Bon Zanmi" />
+                  <label for="cat-friend">🤝 Bon Zanmi / Konpè</label>
+                </div>
+                <div class="category-tab-btn">
+                  <input type="radio" id="cat-secret" name="category" value="Sekrè Dous" />
+                  <label for="cat-secret">✨ Sekrè Dous</label>
+                </div>
+                <div class="category-tab-btn">
+                  <input type="radio" id="cat-self" name="category" value="Pou Tèt Mwen" />
+                  <label for="cat-self">💖 Pou Tèt Mwen</label>
+                </div>
+                <div class="category-tab-btn">
+                  <input type="radio" id="cat-kindness" name="category" value="Konpliman & Mèsi" />
+                  <label for="cat-kindness">🌸 Konpliman & Mèsi</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHAN DESTINATÈ « POU : » DIRÈKTEMAN SOU LIY LA -->
+            <div class="lined-field-group">
+              <div class="recipient-line-wrap">
+                <label for="recipient" class="lined-field-prompt">Pou :</label>
+                <input 
+                  type="text" 
+                  id="recipient" 
+                  class="lined-field-input" 
+                  placeholder="Non moun nan, kamarad klas, crush sekrè w, oswa pou pwòp tèt ou..." 
+                  maxlength="60"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <!-- TI IDE RAPID (TI POST-IT PLEZAN) -->
+            <div class="prompts-snippet-row">
+              <button type="button" class="prompt-snippet-btn" data-insert="Depi premye fwa m wè w nan lakou a, lespri m pati nèt... 🌸">
+                🌸 Souri ki klere
+              </button>
+              <button type="button" class="prompt-snippet-btn" data-insert="Ou se pi bon zanmi m te ka jwenn nan promo a, mèsi pou tout bagay! 🤝">
+                🤝 Bon konpè an ò
+              </button>
+              <button type="button" class="prompt-snippet-btn" data-insert="Gen yon ti sekrè dous m pa janm ka di w an fas... ✨">
+                ✨ Yon ti sekrè
+              </button>
+              <button type="button" class="prompt-snippet-btn" data-insert="M fyè de tout jefò m ap fè ane sa a, tèt dwat pou pi devan! 💖">
+                💖 Yon bèl mo pou mwen
+              </button>
+            </div>
+
+            <!-- ZÒN EKRI MESAJ LA DIRÈKTEMAN SOU FÈY KAYE A -->
+            <div class="notebook-writing-area">
+              <textarea 
+                id="message" 
+                placeholder="Ekri dirèkteman sou liy sa yo... Yon bèl ti deklarasyon, yon ti mo dous, yon ti blag serye oswa yon gwo mèsi..." 
+                maxlength="500" 
+                required
+                aria-label="Kontni dedikas ou a"
+              ></textarea>
+              <div class="handwritten-counter" id="charCounter">0 / 500 lèt</div>
+            </div>
+
+            <!-- SIYATI AK ANONIMA -->
+            <div class="notebook-bottom-controls">
+              <div class="sender-identity-section">
+                <div class="anonymity-toggles-row" role="radiogroup" aria-label="Vizibilite non moun ki voye a">
+                  <div>
+                    <input type="radio" id="anon-true" name="anonymity" value="anonymous" checked style="display:none;" />
+                    <label for="anon-true" class="anonymity-radio-label">
+                      <span>🎭</span>
+                      <span>100% Anonim (Mistè total, pesonn pap konnen)</span>
+                    </label>
+                  </div>
+                  <div>
+                    <input type="radio" id="anon-false" name="anonymity" value="identified" style="display:none;" />
+                    <label for="anon-false" class="anonymity-radio-label">
+                      <span>✍️</span>
+                      <span>Mete non m / ti non jwèt mwen</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Chan pou mete non si li pa anonim -->
+                <div id="nameInputWrapper" class="name-input-wrapper hidden">
+                  <div class="recipient-line-wrap" style="border-bottom-color: var(--rule-line);">
+                    <label for="name" class="lined-field-prompt" style="font-size: 1.35rem;">Siyen :</label>
+                    <input 
+                      type="text" 
+                      id="name" 
+                      class="lined-field-input" 
+                      placeholder="Ti non jwèt ou, ti non gâterie oswa vrè non w..." 
+                      maxlength="35"
+                      autocomplete="off"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- TI POST-IT KONSÈY SEKIRITE & ANONIMA -->
+              <div class="privacy-postit-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span>
+                  <b>Sekrè w byen kache :</b> Nou itilize Google sèlman pou evite spam ak bot. Imèl ou ak vrè non w <b>pap JANM parèt</b> sou sit la pou lòt etidyan wè.
+                </span>
+              </div>
+
+              <!-- BOUTON POU VOYE BIYÈ A -->
+              <div class="submit-stamp-wrapper">
+                <button id="shareBtn" type="button">
+                  <span class="spinner" id="loader"></span>
+                  <span id="btnText">Voye Biyè a 💌</span>
+                </button>
+              </div>
+
+              <!-- BANÈ LÈ MESAJ LA ALE AVÈK SIKSÈ -->
+              <div id="successMsg" class="success-toast-banner" role="status" aria-live="polite">
+                💌 <b>Biyè a ale !</b> Dedikas ou a byen glise nan bwat sekrè a ak anpil lanmou.
+              </div>
+            </div>
+          </form>
+        </article>
+
+        <!-- PLIM DORE A SOU BÒ KAYE A -->
+        <aside class="pen-stand-aside" aria-hidden="true">
+          <svg class="fountain-pen-svg" viewBox="0 0 70 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="barrelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3b0716" />
+                <stop offset="25%" stop-color="#881337" />
+                <stop offset="55%" stop-color="#e11d48" />
+                <stop offset="80%" stop-color="#9f1239" />
+                <stop offset="100%" stop-color="#4c0519" />
+              </linearGradient>
+
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b45309" />
+                <stop offset="30%" stop-color="#fde047" />
+                <stop offset="60%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
+
+              <linearGradient id="nibGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d97706" />
+                <stop offset="35%" stop-color="#fef08a" />
+                <stop offset="65%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+
+            <!-- Tèt plim nan -->
+            <path d="M26 12 C26 6 44 6 44 12 L44 38 L26 38 Z" fill="url(#goldGrad)" />
+            <rect x="24" y="38" width="22" height="6" rx="2" fill="url(#goldGrad)" />
+            <rect x="25" y="44" width="20" height="230" rx="3" fill="url(#barrelGrad)" />
+            <rect x="34" y="46" width="3" height="224" rx="1.5" fill="rgba(255, 255, 255, 0.45)" />
+            <rect x="32" y="18" width="6" height="110" rx="3" fill="url(#goldGrad)" filter="drop-shadow(2px 2px 2px rgba(0,0,0,0.3))" />
+            <circle cx="35" cy="126" r="4" fill="url(#goldGrad)" />
+            <rect x="23" y="274" width="24" height="8" rx="2" fill="url(#goldGrad)" />
+            <line x1="24" y1="278" x2="46" y2="278" stroke="#78350f" stroke-width="0.8" />
+            <path d="M26 282 L44 282 L41 330 L29 330 Z" fill="#1c1917" />
+            <rect x="28" y="330" width="14" height="4" fill="url(#goldGrad)" />
+            <path d="M29 334 L41 334 L40 366 Q38 382 35 394 Q32 382 30 366 Z" fill="url(#nibGrad)" />
+            <circle cx="35" cy="360" r="1.8" fill="#451a03" />
+            <line x1="35" y1="362" x2="35" y2="394" stroke="#451a03" stroke-width="0.8" />
+            <path d="M31 350 Q35 354 39 350" stroke="#b45309" stroke-width="0.6" fill="none" />
+          </svg>
+        </aside>
+      </main>
+
+      <!-- PIYE PAJ LA -->
+      <footer class="page-footer">
+        <div class="footer-tagline">
+          <span>Kanpis ESIH</span>
+          <span>•</span>
+          <span>Selebrasyon Sen Valentin & Bèl Zanmitay 2026</span>
+        </div>
+        <div>
+          Fèt ak anpil kè pa <a href="https://wanguycalvert.netlify.app/" target="_blank" rel="noopener">C.W</a> • Bwat sekrè pou tout bèl ti mo 🌸
+        </div>
+      </footer>
+    </div>
+
+    <!-- CANVAS INTERAKTIF POU ANBYANS -->
+    <script>
+      (function() {
+        const canvas = document.getElementById('ambianceCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) return;
+
+        const particles = [];
+        const shades = [
+          'rgba(244, 63, 94, 0.40)',
+          'rgba(251, 113, 133, 0.45)',
+          'rgba(251, 191, 36, 0.40)',
+          'rgba(192, 132, 252, 0.35)',
+          'rgba(253, 164, 175, 0.50)'
+        ];
+
+        function createParticle() {
+          const typeRoll = Math.random();
+          return {
+            x: Math.random() * width,
+            y: -30 - Math.random() * 50,
+            size: Math.random() * 12 + 8,
+            speedY: Math.random() * 0.75 + 0.35,
+            speedX: Math.sin(Math.random() * Math.PI) * 0.6 - 0.3,
+            color: shades[Math.floor(Math.random() * shades.length)],
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.025,
+            wobble: Math.random() * Math.PI * 2,
+            wobbleSpeed: Math.random() * 0.025 + 0.015,
+            isHeart: typeRoll < 0.35,
+            isStar: typeRoll >= 0.35 && typeRoll < 0.65,
+            isPetal: typeRoll >= 0.65
+          };
+        }
+
+        for (let i = 0; i < 30; i++) {
+          const p = createParticle();
+          p.y = Math.random() * height;
+          particles.push(p);
+        }
+
+        function drawHeart(x, y, size, color, rot) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.beginPath();
+          const topCurve = size * 0.3;
+          ctx.moveTo(0, topCurve);
+          ctx.bezierCurveTo(-size / 2, -topCurve, -size, size / 3, 0, size);
+          ctx.bezierCurveTo(size, size / 3, size / 2, -topCurve, 0, topCurve);
+          ctx.closePath();
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawStar(x, y, size, color, rot) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.beginPath();
+          for (let i = 0; i < 5; i++) {
+            ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * size, -Math.sin((18 + i * 72) * Math.PI / 180) * size);
+            ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * (size * 0.45), -Math.sin((54 + i * 72) * Math.PI / 180) * (size * 0.45));
+          }
+          ctx.closePath();
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawPetal(x, y, size, color, rot) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.beginPath();
+          ctx.moveTo(0, -size);
+          ctx.bezierCurveTo(size * 0.7, -size * 0.5, size * 0.8, size * 0.3, 0, size);
+          ctx.bezierCurveTo(-size * 0.8, size * 0.3, -size * 0.7, -size * 0.5, 0, -size);
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.wobble += p.wobbleSpeed;
+            p.y += p.speedY;
+            p.x += Math.sin(p.wobble) * 0.55 + p.speedX;
+            p.rotation += p.rotSpeed;
+
+            if (p.isHeart) {
+              drawHeart(p.x, p.y, p.size * 0.8, p.color, p.rotation);
+            } else if (p.isStar) {
+              drawStar(p.x, p.y, p.size * 0.65, p.color, p.rotation);
+            } else {
+              drawPetal(p.x, p.y, p.size, p.color, p.rotation);
+            }
+
+            if (p.y > height + 35 || p.x < -35 || p.x > width + 35) {
+              particles[i] = createParticle();
+            }
+          }
+          requestAnimationFrame(animate);
+        }
+
+        animate();
+      })();
+    </script>
+
+    <!-- KONEKSYON FIREBASE -->
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
