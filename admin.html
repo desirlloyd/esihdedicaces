@@ -718,7 +718,7 @@
           </div>
 
           <div class="login-form-group">
-            <label class="login-field-label" for="adminUsername">Non Itilizatè / Idantifyan</label>
+            <label class="login-field-label" for="adminUsername">Imèl Administratè</label>
             <div class="login-input-wrapper">
               <span class="login-field-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -727,12 +727,12 @@
                 </svg>
               </span>
               <input 
-                type="text" 
+                type="email" 
                 id="adminUsername" 
                 class="login-input" 
-                placeholder="eg. admin" 
+                placeholder="admin@esih.edu" 
                 required 
-                autocomplete="username"
+                autocomplete="email"
               />
             </div>
           </div>
@@ -766,10 +766,6 @@
           <button type="submit" class="login-submit-btn" id="loginSubmitBtn">
             <span>Konekte 🔐</span>
           </button>
-
-          <p class="login-hint-note">
-            <span>Konsèy :</span> Idantifyan pa defo : <b>admin</b> • Modpas : <b>admin2026</b>
-          </p>
         </form>
       </section>
 
@@ -810,7 +806,7 @@
             <circle cx="11" cy="11" r="8"/>
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <input type="text" id="searchFilter" class="search-input" placeholder="Chèche pa moun ki resevwa, mesaj, siyati oswa kont Google..." />
+          <input type="text" id="searchFilter" class="search-input" placeholder="Chèche pa moun ki resevwa, mesaj, kategori oswa siyati..." />
         </div>
 
         <!-- LIS DEDIKAS YO -->
@@ -904,26 +900,12 @@
       })();
     </script>
 
-    <!-- KONEKSYON FIREBASE & LOGIK AUTH ADMIN -->
+    <!-- KONEKSYON SUPABASE & LOGIK AUTH ADMIN -->
     <script type="module">
-      const firebaseConfig = {
-        apiKey: "AIzaSyAJbmjvW5cHR_lMu4RKHPnl9IRYKI3oPtI",
-        authDomain: "dedicaces-anonymes-esih.firebaseapp.com",
-        projectId: "dedicaces-anonymes-esih",
-        storageBucket: "dedicaces-anonymes-esih.firebasestorage.app",
-        messagingSenderId: "715611579183",
-        appId: "1:715611579183:web:126cc0b8d50f95dbe0b7da",
-        measurementId: "G-5Z0H4K9PR1",
-      };
-
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
-      import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-database.js";
-
-      const app = initializeApp(firebaseConfig);
-      const db = getDatabase(app);
+      import { supabase } from "./supabase-client.js";
 
       let allMessages = [];
-      let unsubscribeMessages = null;
+      let messagesChannel = null;
 
       const loginCard = document.getElementById("loginCard");
       const adminDashboard = document.getElementById("adminDashboard");
@@ -934,18 +916,24 @@
       const togglePasswordBtn = document.getElementById("togglePasswordBtn");
       const adminPasswordInput = document.getElementById("adminPassword");
       const adminUsernameInput = document.getElementById("adminUsername");
+      const loginSubmitBtn = document.getElementById("loginSubmitBtn");
 
-      // Idantifyan aksepte pou modération
-      const VALID_CREDENTIALS = [
-        { user: "admin", pass: "admin2026" },
-        { user: "admin", pass: "esih2026" },
-        { user: "admin", pass: "admin" },
-        { user: "esih", pass: "esih2026" },
-        { user: "esih", pass: "admin2026" }
-      ];
+      function isAdminUser(user) {
+        return user?.app_metadata?.role === "admin";
+      }
 
-      function isAuthenticated() {
-        return sessionStorage.getItem("esih_admin_auth") === "true";
+      function showLoginError(message) {
+        loginErrorText.textContent = message;
+        loginError.classList.remove("visible");
+        void loginError.offsetWidth;
+        loginError.classList.add("visible");
+      }
+
+      function unsubscribeRealtime() {
+        if (messagesChannel) {
+          supabase.removeChannel(messagesChannel);
+          messagesChannel = null;
+        }
       }
 
       function showAdminView() {
@@ -956,6 +944,8 @@
       }
 
       function showLoginView() {
+        unsubscribeRealtime();
+        allMessages = [];
         loginCard.style.display = "block";
         adminDashboard.style.display = "none";
         logoutBtn.style.display = "none";
@@ -964,12 +954,19 @@
         if (adminUsernameInput) adminUsernameInput.focus();
       }
 
-      // Tcheke si admin deja konekte nan sesyon aktyèl la
-      if (isAuthenticated()) {
-        showAdminView();
-      } else {
-        showLoginView();
+      async function syncSession() {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.user && isAdminUser(session.user)) {
+          showAdminView();
+        } else {
+          if (session?.user) {
+            await supabase.auth.signOut();
+          }
+          showLoginView();
+        }
       }
+
+      syncSession();
 
       // Jere afichaj / kachèt modpas
       if (togglePasswordBtn && adminPasswordInput) {
@@ -988,36 +985,50 @@
         });
       }
 
-      // Soumisyon fòmilè koneksyon an
+      // Soumisyon fòmilè koneksyon an via Supabase Auth
       if (loginForm) {
-        loginForm.addEventListener("submit", (e) => {
+        loginForm.addEventListener("submit", async (e) => {
           e.preventDefault();
-          const username = (adminUsernameInput.value || "").trim().toLowerCase();
-          const password = (adminPasswordInput.value || "").trim();
+          const email = (adminUsernameInput.value || "").trim();
+          const password = adminPasswordInput.value || "";
 
-          const isValid = VALID_CREDENTIALS.some(
-            c => c.user.toLowerCase() === username && c.pass === password
-          );
+          if (loginSubmitBtn) loginSubmitBtn.disabled = true;
 
-          if (isValid) {
-            sessionStorage.setItem("esih_admin_auth", "true");
+          try {
+            const { data, error } = await supabase.auth.signInWithPassword({
+              email,
+              password
+            });
+
+            if (error) {
+              if (error.code === "email_provider_disabled") {
+                showLoginError("Koneksyon pa imèl dezaktive nan Supabase Auth (Enable Email provider = OFF).");
+              } else {
+                showLoginError("Imèl oswa modpas la pa kòrèk. Tanpri reyezi l.");
+                adminPasswordInput.value = "";
+                adminPasswordInput.focus();
+              }
+              return;
+            }
+
+            if (!isAdminUser(data.user)) {
+              await supabase.auth.signOut();
+              showLoginError("Kont sa a pa gen dwa administratè pou modération.");
+              return;
+            }
+
             loginError.classList.remove("visible");
             showAdminView();
-          } else {
-            loginErrorText.textContent = "Idantifyan oswa modpas la pa kòrèk. Tanpri reyezi l.";
-            loginError.classList.remove("visible");
-            void loginError.offsetWidth; // Reflow pou re-deklanche animasyon shake la
-            loginError.classList.add("visible");
-            adminPasswordInput.value = "";
-            adminPasswordInput.focus();
+          } finally {
+            if (loginSubmitBtn) loginSubmitBtn.disabled = false;
           }
         });
       }
 
       // Dekoneksyon
       if (logoutBtn) {
-        logoutBtn.addEventListener("click", () => {
-          sessionStorage.removeItem("esih_admin_auth");
+        logoutBtn.addEventListener("click", async () => {
+          await supabase.auth.signOut();
           showLoginView();
         });
       }
@@ -1030,13 +1041,14 @@
         }
 
         msgsEl.innerHTML = list.map((msg, index) => {
-          const dateStr = msg.timestamp 
-            ? new Date(msg.timestamp).toLocaleString("fr-FR", {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'})
+          const dateStr = msg.created_at 
+            ? new Date(msg.created_at).toLocaleString("fr-FR", {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'})
             : "Dat enkoni";
 
           const category = msg.category || "Kout Foud";
           const recipient = msg.recipient ? escapeHtml(msg.recipient) : "Yon moun espesyal";
           const sender = msg.name ? escapeHtml(msg.name) : "Anonim";
+          const anonymityLabel = msg.is_anonymous ? "100% Anonim" : "Siyen";
 
           return `
             <div class="message-card" style="animation-delay: ${Math.min(index * 0.04, 0.35)}s">
@@ -1055,14 +1067,12 @@
               </div>
               
               <div class="meta-footer">
-                <div class="user-badge" title="Idantite verifye pa Google Auth (konfidansyèl pou modération)">
+                <div class="user-badge" title="Mòd anons biyè a">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                   </svg>
-                  <span style="word-break: break-all;">
-                    ${escapeHtml(msg.realName || "Etidyan ESIH")} • ${escapeHtml(msg.realEmail || "")}
-                  </span>
+                  <span>${anonymityLabel}</span>
                 </div>
                 <div class="timestamp">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1087,29 +1097,49 @@
           .replace(/'/g, "&#039;");
       }
 
+      async function fetchMessages() {
+        const msgsEl = document.getElementById("messages");
+        const { data, error } = await supabase
+          .from("messages")
+          .select("id, text, name, recipient, category, is_anonymous, created_at")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          console.error("Erè pandan chajman dedikas yo :", error);
+          msgsEl.innerHTML = '<div class="no-access"><p>Erè pandan chajman dedikas yo.</p></div>';
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          allMessages = [];
+          document.getElementById("totalCount").textContent = "0";
+          document.getElementById("lastDate").textContent = "--/--";
+          msgsEl.innerHTML = '<div class="no-access"><p>Bwat dedikas la vid pou kounye a.</p></div>';
+          return;
+        }
+
+        allMessages = data;
+        document.getElementById("totalCount").textContent = allMessages.length;
+        document.getElementById("lastDate").textContent = allMessages[0]?.created_at 
+          ? new Date(allMessages[0].created_at).toLocaleDateString('fr-FR') 
+          : "--/--";
+
+        renderList(allMessages);
+      }
+
       function loadMessages() {
-        const messagesRef = ref(db, "messages");
-
-        onValue(messagesRef, (snapshot) => {
-          const data = snapshot.val();
-          const msgsEl = document.getElementById("messages");
-          
-          if (!data) {
-            msgsEl.innerHTML = '<div class="no-access"><p>Bwat dedikas la vid pou kounye a.</p></div>';
-            return;
-          }
-
-          allMessages = Object.entries(data)
-            .map(([key, msg]) => ({ id: key, ...msg }))
-            .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
-          document.getElementById("totalCount").textContent = allMessages.length;
-          document.getElementById("lastDate").textContent = allMessages[0]?.timestamp 
-            ? new Date(allMessages[0].timestamp).toLocaleDateString('fr-FR') 
-            : "--/--";
-
-          renderList(allMessages);
-        });
+        fetchMessages();
+        unsubscribeRealtime();
+        messagesChannel = supabase
+          .channel("admin-messages-realtime")
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "messages" },
+            () => {
+              fetchMessages();
+            }
+          )
+          .subscribe();
       }
 
       // Filtre rechèch an dirèk
@@ -1126,14 +1156,10 @@
             const name = (msg.name || "").toLowerCase();
             const recipient = (msg.recipient || "").toLowerCase();
             const category = (msg.category || "").toLowerCase();
-            const realName = (msg.realName || "").toLowerCase();
-            const realEmail = (msg.realEmail || "").toLowerCase();
             return text.includes(query) || 
                    name.includes(query) || 
                    recipient.includes(query) || 
-                   category.includes(query) || 
-                   realName.includes(query) || 
-                   realEmail.includes(query);
+                   category.includes(query);
           });
           renderList(filtered);
         });

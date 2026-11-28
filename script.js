@@ -1,28 +1,4 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js';
-import { getDatabase, ref, push } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-database.js';
-import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js';
-
-// Konfigirasyon Firebase
-const firebaseConfig = {
-    apiKey: "AIzaSyAJbmjvW5cHR_lMu4RKHPnl9IRYKI3oPtI",
-    authDomain: "dedicaces-anonymes-esih.firebaseapp.com",
-    projectId: "dedicaces-anonymes-esih",
-    storageBucket: "dedicaces-anonymes-esih.firebasestorage.app",
-    messagingSenderId: "715611579183",
-    appId: "1:715611579183:web:126cc0b8d50f95dbe0b7da",
-    measurementId: "G-5Z0H4K9PR1"
-};
-
-// Inisyalizasyon sèvis yo
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
-
-// Fòse chwa kont Google pou evite erè sesyon
-provider.setCustomParameters({ prompt: 'select_account' });
-
-let currentUser = null;
+import { supabase } from './supabase-client.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     // Eleman nan fòmilè a
@@ -99,59 +75,52 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Swiv si itilizatè a konekte ak Google
-    onAuthStateChanged(auth, (user) => {
-        currentUser = user;
-    });
-
-    // Voye done yo nan Firebase Realtime Database
-    const sendToFirebase = async (user, text) => {
+    // Voye dedikas la nan Supabase (san kont itilizatè, 100% anonim)
+    const sendToSupabase = async (text) => {
         const isAnon = getAnonymityMode() === 'anonymous';
-        const senderName = (!isAnon && nameEl && nameEl.value.trim()) 
-            ? nameEl.value.trim() 
+        const senderName = (!isAnon && nameEl && nameEl.value.trim())
+            ? nameEl.value.trim()
             : 'Anonim';
-        const recipientName = (recipientEl && recipientEl.value.trim()) 
-            ? recipientEl.value.trim() 
+        const recipientName = (recipientEl && recipientEl.value.trim())
+            ? recipientEl.value.trim()
             : 'Yon moun espesyal';
         const category = getSelectedCategory();
 
-        try {
-            await push(ref(db, 'messages'), {  
-                text: text,
+        const { error } = await supabase
+            .from('messages')
+            .insert({
+                text,
                 name: senderName,
                 recipient: recipientName,
-                category: category,
-                isAnonymous: isAnon,
-                timestamp: Date.now(),
-                realName: user.displayName || 'Etidyan ESIH',
-                realEmail: user.email || 'pa presize'
+                category,
+                is_anonymous: isAnon
             });
 
-            // Afiche bèl mesaj siksè
-            if (successMsg) {
-                successMsg.classList.add('visible');
-                successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                setTimeout(() => { 
-                    successMsg.classList.remove('visible'); 
-                }, 6000);
-            }
-            
-            // Netwaye fòmilè a
-            messageEl.value = '';
-            if (recipientEl) recipientEl.value = '';
-            if (nameEl) nameEl.value = '';
-            messageEl.dispatchEvent(new Event('input'));
+        if (error) {
+            console.error('Erè pandan ekriti nan Supabase :', error);
+            throw error;
+        }
 
-            // Remete opsyon anonim pa defo
-            const anonRadio = document.querySelector('input[name="anonymity"][value="anonymous"]');
-            if (anonRadio) {
-                anonRadio.checked = true;
-                if (nameInputWrapper) nameInputWrapper.classList.add('hidden');
-            }
+        // Afiche bèl mesaj siksè
+        if (successMsg) {
+            successMsg.classList.add('visible');
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            setTimeout(() => {
+                successMsg.classList.remove('visible');
+            }, 6000);
+        }
 
-        } catch (error) {
-            console.error("Erè pandan ekriti nan Firebase :", error);
-            throw error; 
+        // Netwaye fòmilè a
+        messageEl.value = '';
+        if (recipientEl) recipientEl.value = '';
+        if (nameEl) nameEl.value = '';
+        messageEl.dispatchEvent(new Event('input'));
+
+        // Remete opsyon anonim pa defo
+        const anonRadio = document.querySelector('input[name="anonymity"][value="anonymous"]');
+        if (anonRadio) {
+            anonRadio.checked = true;
+            if (nameInputWrapper) nameInputWrapper.classList.add('hidden');
         }
     };
 
@@ -160,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
         shareBtn.addEventListener('click', async (e) => {
             e.preventDefault();
             const text = messageEl ? messageEl.value.trim() : '';
-            
+
             if (!text) {
                 if (messageEl) {
                     messageEl.focus();
@@ -176,31 +145,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (btnText) btnText.textContent = 'N ap voye l vit vit... 📮';
 
             try {
-                let user = currentUser;
-
-                // Si itilizatè a poko konekte, louvri ti fenèt Google la
-                if (!user) {
-                    const result = await signInWithPopup(auth, provider);
-                    user = result.user;
-                }
-
-                // Voye lèt la
-                await sendToFirebase(user, text);
-
+                await sendToSupabase(text);
             } catch (error) {
-                console.error("Detay erè a :", error.code, error.message);
-                
-                if (error.code === 'auth/unauthorized-domain') {
-                    alert("Erè : Domèn sa a pa otorize nan Firebase Auth.");
-                } else if (error.code === 'auth/popup-closed-by-user') {
-                    console.log("Koneksyon Google la anile pa etidyan an.");
-                } else {
-                    alert("Gen yon ti pwoblèm ki pase pandan n ap voye lèt la. Tanpri verifye koneksyon entènèt ou.");
-                }
+                console.error('Detay erè a :', error.code || '', error.message || error);
+                alert("Gen yon ti pwoblèm ki pase pandan n ap voye lèt la. Tanpri verifye koneksyon entènèt ou.");
             } finally {
                 shareBtn.disabled = false;
                 if (loader) loader.style.display = 'none';
-                if (btnText) btnText.textContent = defaultBtnLabel; 
+                if (btnText) btnText.textContent = defaultBtnLabel;
             }
         });
     }
