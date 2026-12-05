@@ -20,5 +20,5 @@ Yon ton jèn, amizan (« fun ») ak amikal an kreyòl ayisyen.
 - Bèl plim dore sou kote a.
 - Kategori dedikas : Kout Foud, Bon Zanmi, Sekrè Dous, Pou Tèt Mwen, Konpliman & Mèsi.
 - Chwa anonima total oswa siyati pèsonalize.
-- Pwoteksyon anti-spam ak Google Auth san janm revele imèl oswa vrè non moun nan an piblik.
-- Espas jesyon ak modération (`admin.html`) pou sipèvizyon an tan reyèl ak baz done Firebase.
+- Voye dedikas 100% anonim san kont ni imèl : pa gen okenn idantite ki anrejistre, sèlman non moun nan chwazi pou l siyen (si l vle).
+- Espas jesyon ak modération (`admin.html`) pou sipèvizyon an tan reyèl ak baz done Supabase ; aksè rezève pou administratè ki konekte ak imèl + modpas (wòl `admin`).

@@ -4,14 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Biwo Biyè Dous • Aksè Administratè & Sipèvizyon</title>
-    <link
-      rel="icon"
-      type="image/png"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>"
-    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#9f1239" />
+    <link rel="icon" href="assets/brand/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://hssynorpylrszmpogkpq.supabase.co" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fraunces:opsz,wght@9..144,600..800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
     <style>
       :root {
         --desk-bg: #f9f5f0;
@@ -24,7 +26,7 @@
         --ink-navy: #1e293b;
         --ink-burgundy: #4c0519;
         --ink-rose: #be123c;
-        --ink-subtle: #64748b;
+        --ink-subtle: #5b6b82;
         
         --accent-rose: #f43f5e;
         --accent-rose-hover: #e11d48;
@@ -37,6 +39,17 @@
           0 4px 6px rgba(76, 5, 25, 0.04),
           0 16px 36px rgba(76, 5, 25, 0.09),
           0 32px 64px rgba(76, 5, 25, 0.06);
+
+        /* Nuans pataje (polish) */
+        --ink-muted: #881337;
+        --rose-wash: #fff1f2;
+        --rose-wash-soft: #fff8f9;
+        --rose-blush: #fdf2f4;
+        --rose-line: #fda4af;
+        --rose-hover-wash: #ffe4e6;
+        --amber-ink: #78350f;
+        --ink-slate: #475569;
+        --ink-faint: #94a3b8;
       }
 
       * {
@@ -54,12 +67,12 @@
         width: 10px;
       }
       ::-webkit-scrollbar-track {
-        background: #fdf2f4;
+        background: var(--rose-blush);
       }
       ::-webkit-scrollbar-thumb {
-        background: #fda4af;
+        background: var(--rose-line);
         border-radius: 6px;
-        border: 2px solid #fdf2f4;
+        border: 2px solid var(--rose-blush);
       }
 
       body {
@@ -74,16 +87,6 @@
         padding: 38px 18px 60px 18px;
         position: relative;
         overflow-x: hidden;
-      }
-
-      #ambianceCanvas {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 1;
       }
 
       .container { 
@@ -124,9 +127,14 @@
       }
 
       .header-seal-badge svg {
-        width: 26px;
-        height: 26px;
-        fill: var(--accent-rose);
+        width: 38px;
+        height: 38px;
+        color: #9f1239; /* koulè senbòl logo a */
+      }
+
+      .header-seal-badge:focus-visible {
+        outline: 2px solid var(--accent-rose);
+        outline-offset: 3px;
       }
 
       h1 { 
@@ -145,7 +153,7 @@
 
       .header-subtitle {
         font-size: 0.9rem;
-        color: #64748b;
+        color: var(--ink-subtle);
         margin-top: 4px;
         font-weight: 500;
       }
@@ -160,7 +168,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: #64748b;
+        color: var(--ink-subtle);
         text-decoration: none;
         font-size: 0.88rem;
         font-weight: 600;
@@ -174,7 +182,7 @@
       .back-to-home-link:hover {
         color: var(--ink-burgundy);
         border-color: var(--accent-rose);
-        background: #fff8f9;
+        background: var(--rose-wash-soft);
         transform: translateY(-1px);
       }
 
@@ -197,7 +205,7 @@
       }
 
       .logout-btn:hover {
-        background: #fff1f2;
+        background: var(--rose-wash);
         border-color: var(--accent-rose);
         color: var(--accent-rose);
         transform: translateY(-1px);
@@ -242,18 +250,36 @@
         margin-bottom: 26px;
       }
 
+      /* Timb lapòs « PRIVE » : menm fanmi ak timb « 14 FEV » kaye a */
       .login-icon-badge {
-        width: 60px;
-        height: 60px;
-        margin: 0 auto 14px auto;
-        border-radius: 18px;
-        background: #fff1f2;
-        border: 1px solid rgba(244, 63, 94, 0.25);
+        width: 58px;
+        height: 68px;
+        margin: 0 auto 16px auto;
+        padding: 4px;
+        background: #ffffff;
+        border: 2px dashed var(--accent-rose);
+        border-radius: 4px;
+        transform: rotate(-5deg);
+        box-shadow: 0 4px 10px rgba(76, 5, 25, 0.08);
+      }
+
+      .login-icon-badge .stamp-face {
+        width: 100%;
+        height: 100%;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        color: var(--accent-rose);
-        box-shadow: 0 4px 14px rgba(244, 63, 94, 0.15);
+        gap: 2px;
+        padding: 4px 3px;
+        background: var(--rose-wash);
+        border: 1px solid rgba(244, 63, 94, 0.3);
+        color: var(--ink-rose);
+        font-family: 'Caveat', cursive;
+        font-size: 0.85rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.04em;
       }
 
       .login-card-title {
@@ -266,7 +292,7 @@
 
       .login-card-subtitle {
         font-size: 0.88rem;
-        color: #64748b;
+        color: var(--ink-subtle);
         line-height: 1.45;
       }
 
@@ -291,7 +317,7 @@
       .login-field-icon {
         position: absolute;
         left: 14px;
-        color: #94a3b8;
+        color: var(--ink-faint);
         pointer-events: none;
         display: flex;
         align-items: center;
@@ -322,7 +348,7 @@
         right: 12px;
         background: transparent;
         border: none;
-        color: #94a3b8;
+        color: var(--ink-subtle);
         cursor: pointer;
         padding: 6px;
         display: flex;
@@ -330,6 +356,40 @@
         justify-content: center;
         border-radius: 6px;
         transition: color 0.2s ease;
+      }
+
+      .logout-btn:focus-visible,
+      .toggle-password-btn:focus-visible,
+      .login-submit-btn:focus-visible,
+      .back-to-home-link:focus-visible,
+      .retry-load-btn:focus-visible {
+        outline: 2px solid var(--ink-rose);
+        outline-offset: 3px;
+      }
+
+      .card-recipient-badge,
+      .message-signature-line span {
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+
+      .retry-load-btn {
+        margin-top: 14px;
+        background: #ffffff;
+        border: 1px solid rgba(190, 18, 60, 0.35);
+        border-radius: 10px;
+        padding: 8px 16px;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink-burgundy);
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease;
+      }
+
+      .retry-load-btn:hover {
+        background: var(--rose-wash);
+        border-color: var(--accent-rose);
       }
 
       .toggle-password-btn:hover {
@@ -359,7 +419,7 @@
       /* Bouton Soumèt Koneksyon */
       .login-submit-btn {
         width: 100%;
-        background: linear-gradient(135deg, #e11d48 0%, #be123c 60%, #881337 100%);
+        background: linear-gradient(135deg, var(--accent-rose-hover) 0%, var(--ink-rose) 60%, var(--ink-muted) 100%);
         color: #ffffff;
         border: none;
         padding: 13px 20px;
@@ -390,7 +450,7 @@
         margin-top: 18px;
         font-family: 'Caveat', cursive;
         font-size: 1.15rem;
-        color: #64748b;
+        color: var(--ink-subtle);
         text-align: center;
       }
 
@@ -430,7 +490,7 @@
         width: 44px;
         height: 44px;
         border-radius: 12px;
-        background: #fff1f2;
+        background: var(--rose-wash);
         border: 1px solid rgba(244, 63, 94, 0.2);
         color: var(--accent-rose);
         display: flex;
@@ -447,7 +507,7 @@
 
       .stat-details span { 
         display: block; 
-        color: #64748b; 
+        color: var(--ink-subtle); 
         font-size: 0.78rem; 
         font-weight: 700;
         text-transform: uppercase;
@@ -482,7 +542,7 @@
       }
 
       .search-input::placeholder {
-        color: #94a3b8;
+        color: var(--ink-subtle);
         font-style: italic;
       }
 
@@ -497,7 +557,7 @@
         top: 50%;
         left: 16px;
         transform: translateY(-50%);
-        color: #94a3b8;
+        color: var(--ink-faint);
         pointer-events: none;
       }
 
@@ -546,7 +606,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #fff1f2;
+        background: var(--rose-wash);
         border: 1px solid rgba(244, 63, 94, 0.25);
         color: var(--ink-rose);
         font-size: 0.78rem;
@@ -569,6 +629,7 @@
       }
 
       .message-text {
+        overflow-wrap: anywhere;
         font-family: 'Caveat', cursive;
         font-size: 1.38rem;
         font-weight: 600;
@@ -611,7 +672,7 @@
         border-radius: 8px;
         border: 1px solid #e2e8f0;
         font-size: 0.78rem;
-        color: #475569;
+        color: var(--ink-slate);
         font-weight: 600;
       }
 
@@ -622,7 +683,7 @@
 
       .timestamp { 
         font-size: 0.8rem; 
-        color: #64748b; 
+        color: var(--ink-subtle); 
         display: flex;
         align-items: center;
         gap: 5px;
@@ -631,7 +692,7 @@
       .no-access {
         text-align: center;
         padding: 60px 20px;
-        color: #64748b;
+        color: var(--ink-subtle);
         background: var(--paper-bg);
         border: 1px dashed var(--paper-edge);
         border-radius: 16px;
@@ -661,16 +722,18 @@
     </style>
   </head>
   <body>
-    <canvas id="ambianceCanvas" aria-hidden="true"></canvas>
 
     <div class="container">
       <header class="header-wrap">
         <div class="header-title-group">
-          <div class="header-seal-badge" title="Biwo Biyè Dous">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          <a class="header-seal-badge" href="index.html" title="Kaye Dedikas ESIH" aria-label="Kaye Dedikas ESIH — retounen nan kaye a">
+            <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="currentColor" stroke-width="13.06" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M112.48 96.28 A36.18 36.18 0 1 0 48.47 119.4 L104.75 187.12 A10.05 10.05 0 0 0 120.2 187.12 L176.48 119.4 A36.18 36.18 0 1 0 112.48 96.28"/>
+              <path d="M123.68 59.0 A60.3 60.3 0 1 0 29.92 134.82 L86.2 202.53 A34.17 34.17 0 0 0 138.75 202.53 L239.99 80.72"/>
+              </g>
             </svg>
-          </div>
+          </a>
           <div>
             <h1>Biwo Biyè <span class="cursive-accent">Dous</span></h1>
             <p class="header-subtitle">Espas administratè & sipèvizyon dedikas yo • ESIH 2026</p>
@@ -697,11 +760,14 @@
         <div class="login-washi-tape" aria-hidden="true"></div>
 
         <div class="login-card-header">
-          <div class="login-icon-badge">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
+          <div class="login-icon-badge" aria-hidden="true">
+            <div class="stamp-face">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2" ry="2"/>
+                <path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>
+              </svg>
+              <span>PRIVE</span>
+            </div>
           </div>
           <h2 class="login-card-title">Koneksyon Administratè</h2>
           <p class="login-card-subtitle">Antre idantifyan ak modpas ou pou jwenn aksè nan tout dedikas ki voye yo.</p>
@@ -754,7 +820,7 @@
                 required 
                 autocomplete="current-password"
               />
-              <button type="button" class="toggle-password-btn" id="togglePasswordBtn" title="Afiche / kache modpas la">
+              <button type="button" class="toggle-password-btn" id="togglePasswordBtn" aria-label="Afiche modpas la" aria-pressed="false" aria-controls="adminPassword" title="Afiche modpas la">
                 <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
                   <circle cx="12" cy="12" r="3"/>
@@ -764,7 +830,7 @@
           </div>
 
           <button type="submit" class="login-submit-btn" id="loginSubmitBtn">
-            <span>Konekte 🔐</span>
+            <span>Konekte</span>
           </button>
         </form>
       </section>
@@ -806,7 +872,7 @@
             <circle cx="11" cy="11" r="8"/>
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <input type="text" id="searchFilter" class="search-input" placeholder="Chèche pa moun ki resevwa, mesaj, kategori oswa siyati..." />
+          <input type="search" id="searchFilter" class="search-input" aria-label="Chèche nan dedikas yo" placeholder="Chèche pa moun ki resevwa, mesaj, kategori oswa siyati..." autocomplete="off" />
         </div>
 
         <!-- LIS DEDIKAS YO -->
@@ -818,87 +884,6 @@
       </main>
     </div>
 
-    <!-- CANVAS ANBYANS -->
-    <script>
-      (function() {
-        const canvas = document.getElementById('ambianceCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-
-        window.addEventListener('resize', () => {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
-        });
-
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion) return;
-
-        const particles = [];
-        const shades = [
-          'rgba(244, 63, 94, 0.40)',
-          'rgba(251, 113, 133, 0.45)',
-          'rgba(251, 191, 36, 0.40)',
-          'rgba(253, 164, 175, 0.50)'
-        ];
-
-        function createParticle() {
-          return {
-            x: Math.random() * width,
-            y: -30 - Math.random() * 50,
-            size: Math.random() * 12 + 8,
-            speedY: Math.random() * 0.75 + 0.35,
-            speedX: Math.sin(Math.random() * Math.PI) * 0.6 - 0.3,
-            color: shades[Math.floor(Math.random() * shades.length)],
-            rotation: Math.random() * Math.PI * 2,
-            rotSpeed: (Math.random() - 0.5) * 0.025,
-            wobble: Math.random() * Math.PI * 2,
-            wobbleSpeed: Math.random() * 0.025 + 0.015
-          };
-        }
-
-        for (let i = 0; i < 24; i++) {
-          const p = createParticle();
-          p.y = Math.random() * height;
-          particles.push(p);
-        }
-
-        function drawHeart(x, y, size, color, rot) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(rot);
-          ctx.beginPath();
-          const topCurve = size * 0.3;
-          ctx.moveTo(0, topCurve);
-          ctx.bezierCurveTo(-size / 2, -topCurve, -size, size / 3, 0, size);
-          ctx.bezierCurveTo(size, size / 3, size / 2, -topCurve, 0, topCurve);
-          ctx.closePath();
-          ctx.fillStyle = color;
-          ctx.fill();
-          ctx.restore();
-        }
-
-        function animate() {
-          ctx.clearRect(0, 0, width, height);
-          for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.wobble += p.wobbleSpeed;
-            p.y += p.speedY;
-            p.x += Math.sin(p.wobble) * 0.5 + p.speedX;
-            p.rotation += p.rotSpeed;
-
-            drawHeart(p.x, p.y, p.size * 0.75, p.color, p.rotation);
-
-            if (p.y > height + 35 || p.x < -35 || p.x > width + 35) {
-              particles[i] = createParticle();
-            }
-          }
-          requestAnimationFrame(animate);
-        }
-        animate();
-      })();
-    </script>
 
     <!-- KONEKSYON SUPABASE & LOGIK AUTH ADMIN -->
     <script type="module">
@@ -973,12 +958,16 @@
         togglePasswordBtn.addEventListener("click", () => {
           const isPassword = adminPasswordInput.type === "password";
           adminPasswordInput.type = isPassword ? "text" : "password";
+          const label = isPassword ? "Kache modpas la" : "Afiche modpas la";
+          togglePasswordBtn.setAttribute("aria-pressed", String(isPassword));
+          togglePasswordBtn.setAttribute("aria-label", label);
+          togglePasswordBtn.title = label;
           togglePasswordBtn.innerHTML = isPassword 
-            ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
                 <line x1="1" y1="1" x2="23" y2="23"/>
                </svg>`
-            : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
                 <circle cx="12" cy="12" r="3"/>
                </svg>`;
@@ -992,16 +981,34 @@
           const email = (adminUsernameInput.value || "").trim();
           const password = adminPasswordInput.value || "";
 
-          if (loginSubmitBtn) loginSubmitBtn.disabled = true;
+          if (!email || !password) {
+            showLoginError("Antre imèl ak modpas ou pou w konekte.");
+            (email ? adminPasswordInput : adminUsernameInput).focus();
+            return;
+          }
+
+          if (loginSubmitBtn) {
+            loginSubmitBtn.disabled = true;
+            loginSubmitBtn.setAttribute("aria-busy", "true");
+          }
 
           try {
-            const { data, error } = await supabase.auth.signInWithPassword({
-              email,
-              password
-            });
+            let data, error;
+            try {
+              ({ data, error } = await supabase.auth.signInWithPassword({
+                email,
+                password
+              }));
+            } catch (networkError) {
+              error = { status: 0, name: "AuthRetryableFetchError" };
+            }
 
             if (error) {
-              if (error.code === "email_provider_disabled") {
+              if (!navigator.onLine || error.status === 0 || error.name === "AuthRetryableFetchError") {
+                showLoginError("Nou pa rive kontakte sèvè a. Verifye koneksyon entènèt ou epi eseye ankò.");
+              } else if (error.status === 429) {
+                showLoginError("Twòp tantativ koneksyon. Tann kèk minit anvan w eseye ankò.");
+              } else if (error.code === "email_provider_disabled") {
                 showLoginError("Koneksyon pa imèl dezaktive nan Supabase Auth (Enable Email provider = OFF).");
               } else {
                 showLoginError("Imèl oswa modpas la pa kòrèk. Tanpri reyezi l.");
@@ -1020,7 +1027,10 @@
             loginError.classList.remove("visible");
             showAdminView();
           } finally {
-            if (loginSubmitBtn) loginSubmitBtn.disabled = false;
+            if (loginSubmitBtn) {
+              loginSubmitBtn.disabled = false;
+              loginSubmitBtn.removeAttribute("aria-busy");
+            }
           }
         });
       }
@@ -1106,7 +1116,13 @@
 
         if (error) {
           console.error("Erè pandan chajman dedikas yo :", error);
-          msgsEl.innerHTML = '<div class="no-access"><p>Erè pandan chajman dedikas yo.</p></div>';
+          const reason = !navigator.onLine
+            ? "Ou pa gen entènèt kounye a."
+            : (error.code === "PGRST301" || error.status === 401 || error.status === 403)
+              ? "Sesyon ou an ekspire. Dekonekte epi konekte ankò."
+              : "Sèvè a pa reponn jan li dwe.";
+          msgsEl.innerHTML = `<div class="no-access" role="alert"><p>Nou pa rive chaje dedikas yo. ${escapeHtml(reason)}</p><button type="button" class="retry-load-btn" id="retryLoadBtn">Eseye chaje yo ankò</button></div>`;
+          document.getElementById("retryLoadBtn")?.addEventListener("click", () => fetchMessages());
           return;
         }
 
@@ -1124,7 +1140,7 @@
           ? new Date(allMessages[0].created_at).toLocaleDateString('fr-FR') 
           : "--/--";
 
-        renderList(allMessages);
+        applySearchFilter();
       }
 
       function loadMessages() {
@@ -1142,27 +1158,30 @@
           .subscribe();
       }
 
-      // Filtre rechèch an dirèk
+      // Filtre rechèch an dirèk (li rete aplike menm lè yon nouvo biyè rive)
       const searchFilter = document.getElementById("searchFilter");
-      if (searchFilter) {
-        searchFilter.addEventListener("input", (e) => {
-          const query = e.target.value.toLowerCase().trim();
-          if (!query) {
-            renderList(allMessages);
-            return;
-          }
-          const filtered = allMessages.filter(msg => {
-            const text = (msg.text || "").toLowerCase();
-            const name = (msg.name || "").toLowerCase();
-            const recipient = (msg.recipient || "").toLowerCase();
-            const category = (msg.category || "").toLowerCase();
-            return text.includes(query) || 
-                   name.includes(query) || 
-                   recipient.includes(query) || 
-                   category.includes(query);
-          });
-          renderList(filtered);
+
+      function applySearchFilter() {
+        const query = (searchFilter?.value || "").toLowerCase().trim();
+        if (!query) {
+          renderList(allMessages);
+          return;
+        }
+        const filtered = allMessages.filter(msg => {
+          const text = (msg.text || "").toLowerCase();
+          const name = (msg.name || "").toLowerCase();
+          const recipient = (msg.recipient || "").toLowerCase();
+          const category = (msg.category || "").toLowerCase();
+          return text.includes(query) ||
+                 name.includes(query) ||
+                 recipient.includes(query) ||
+                 category.includes(query);
         });
+        renderList(filtered);
+      }
+
+      if (searchFilter) {
+        searchFilter.addEventListener("input", applySearchFilter);
       }
     </script>
   </body>

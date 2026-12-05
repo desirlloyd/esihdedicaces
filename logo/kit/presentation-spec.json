@@ -1,0 +1,36 @@
+{
+  "brand": "Kaye Dedikas ESIH",
+  "tagline": "Pa kite pawòl yo rete nan kè w.",
+  "brief": "Un cahier d'écolier secret où la communauté ESIH écrit ses dédicaces de Saint-Valentin et d'amitié, de façon anonyme. Le logo doit être jeune, chaleureux et poétique, et rester lisible en icône d'onglet.",
+  "adjectives": ["poétique", "complice", "jeune", "chaleureux"],
+  "criteria": "Réussite : un cœur qui ne ressemble pas à un emoji, lisible à 16 px, qui fonctionne en une couleur et reprend le style monoligne de la référence.",
+  "mockups": ["website", "favicon-tab", "social", "sticker", "tshirt", "badge"],
+  "nav": ["Ekri", "Dedikas yo", "Konsèy"],
+  "brand_color": "#9f1239",
+  "greyscale": false,
+  "designer": "Kaye Dedikas",
+  "round": 2,
+  "final": true,
+  "concepts": [
+    {
+      "name": "Kè ki pale",
+      "symbol": "master/kaye-dedikas-symbol.svg",
+      "lockup": "master/kaye-dedikas-horizontal.svg",
+      "symbol_on_tile": "master/kaye-dedikas-symbol-reversed.svg",
+      "lockup_on_dark": "master/kaye-dedikas-horizontal-white.svg",
+      "tile_color": "#9f1239",
+      "idea": "Les lignes du cœur s'en échappent : les mots qu'on ne garde plus pour soi.",
+      "rationale": [
+        "Traduit le slogan « Pa kite pawòl yo rete nan kè w »",
+        "Les deux lignes qui partent forment un ✓, comme un mot envoyé",
+        "Construit avec des arcs et des droites exacts et un seul écart entre les lignes"
+      ]
+    }
+  ],
+  "recommendation": "Kè ki pale : le cœur se reconnaît tout de suite, et les lignes qui s'en échappent racontent le projet.",
+  "next_steps": [
+    "Remplacer le favicon et l'en-tête du site",
+    "Imprimer les autocollants pour la Saint-Valentin",
+    "Faire une recherche d'antériorité avant tout dépôt de marque"
+  ]
+}
