@@ -1,4 +1,4 @@
-"""Generate the three Kaye Dedikas concept marks (monoline parallel strokes).
+"""Generate the three ESIH Dedikas concept marks (monoline parallel strokes).
 
 Geometry is built from lines and circular arcs in math coordinates (y up),
 offset analytically (an arc offset is an arc, a line offset is a line), then

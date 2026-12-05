@@ -1,4 +1,4 @@
-# Pwodui — Kaye Dedikas Sen Valentin ESIH
+# Pwodui — ESIH Dedikas (Sen Valentin & Zanmitay)
 
 <!-- impeccable:product-schema 1 -->
 

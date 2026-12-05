@@ -1,5 +1,5 @@
 ---
-name: Kaye Dedikas ESIH
+name: ESIH Dedikas
 description: Un cahier d'écolier secret où la communauté ESIH écrit ses dédicaces de Saint-Valentin et d'amitié.
 colors:
   ink-burgundy: "#4c0519"
@@ -86,7 +86,7 @@ components:
     padding: "50px 36px 42px 76px"
 ---
 
-# Design System: Kaye Dedikas ESIH
+# Design System: ESIH Dedikas
 
 ## Overview
 

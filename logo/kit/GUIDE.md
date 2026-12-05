@@ -1,4 +1,4 @@
-# Kaye Dedikas ESIH — Guide du logo
+# ESIH Dedikas — Guide du logo
 
 > « Pa kite pawòl yo rete nan kè w. »
 
@@ -10,11 +10,11 @@ Ces lignes représentent les mots qu'on ne garde plus pour soi. Ensemble, elles 
 
 | Fichier | Quand l'utiliser |
 |---|---|
-| `master/kaye-dedikas-horizontal.svg` | Version principale : en-tête du site, bannières, documents |
-| `master/kaye-dedikas-stacked.svg` | Formats carrés ou verticaux : affiches, réseaux sociaux, t-shirts |
-| `master/kaye-dedikas-symbol.svg` | Symbole seul, à partir de 40 px |
-| `master/kaye-dedikas-symbol-small.svg` | Version simplifiée pour 32 px et moins (favicon, petites icônes) |
-| `master/kaye-dedikas-wordmark.svg` | Nom seul, quand le symbole est déjà présent ailleurs |
+| `master/esih-dedikas-horizontal.svg` | Version principale : en-tête du site, bannières, documents |
+| `master/esih-dedikas-stacked.svg` | Formats carrés ou verticaux : affiches, réseaux sociaux, t-shirts |
+| `master/esih-dedikas-symbol.svg` | Symbole seul, à partir de 40 px |
+| `master/esih-dedikas-symbol-small.svg` | Version simplifiée pour 32 px et moins (favicon, petites icônes) |
+| `master/esih-dedikas-wordmark.svg` | Nom seul, quand le symbole est déjà présent ailleurs |
 | `*-white.svg` / `*-reversed.svg` | Sur fond bordeaux, foncé ou sur photo |
 | `*-black.svg` | Impression en noir, gravure, tampon |
 | `web/` | Favicon, icônes d'appli et manifeste (voir `head-snippet.html`) |
@@ -23,21 +23,21 @@ Ces lignes représentent les mots qu'on ne garde plus pour soi. Ensemble, elles 
 
 | Nom | HEX | RGB | CMJN (approx.) | Pantone (le plus proche) |
 |---|---|---|---|---|
-| **Bordeaux Kè** (symbole) | `#9f1239` | 159 18 57 | 0 89 64 38 | ≈ 7427 C |
-| **Encre** (nom) | `#4c0519` | 76 5 25 | 0 93 67 70 | ≈ 7421 C |
+| **Bordeaux Kè** (symbole, « ESIH ») | `#9f1239` | 159 18 57 | 0 89 64 38 | ≈ 7427 C |
+| **Encre** (« Dedikas ») | `#4c0519` | 76 5 25 | 0 93 67 70 | ≈ 7421 C |
 | **Papier** (fond) | `#fefcf8` | 254 252 248 | 0 1 2 0 | — |
 
 Contraste : bordeaux sur blanc **8,0:1** ; encre sur papier **15,3:1** ; blanc sur bordeaux **8,0:1** (tous AA et AAA).
 Les valeurs CMJN et Pantone sont approximatives. Faites-les valider par l'imprimeur avec une épreuve.
 
 ## Typographie
-- Le nom est écrit en **Fraunces** (SIL Open Font License), réglée en graisse 620, opsz 72, SOFT 50, WONK 0, avec un crénage ajusté à l'œil.
+- Le nom se lit de haut en bas : **« ESIH »** en petit, très espacé et en bordeaux, au-dessus de **« Dedikas »** en grand, couleur encre.
+- Les deux mots sont écrits en **Fraunces** (SIL Open Font License), réglée en graisse 620, opsz 72, SOFT 50, WONK 0.
   Le texte est vectorisé dans les fichiers : il ne faut **pas** le retaper.
-- « ESIH » utilise la même police, en petit et très espacé.
 - Sur le site, utiliser Fraunces pour les titres et Plus Jakarta Sans pour le texte courant, comme aujourd'hui.
 
 ## Zone de protection
-Laisser autour du logo une marge vide au moins égale à **la hauteur du « K »** de « Kaye ».
+Laisser autour du logo une marge vide au moins égale à **la hauteur du « D »** de « Dedikas ».
 Pour le symbole seul : **¼ de sa hauteur** de chaque côté.
 
 ## Tailles minimales

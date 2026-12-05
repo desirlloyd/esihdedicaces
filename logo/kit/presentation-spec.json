@@ -1,5 +1,5 @@
 {
-  "brand": "Kaye Dedikas ESIH",
+  "brand": "ESIH Dedikas",
   "tagline": "Pa kite pawòl yo rete nan kè w.",
   "brief": "Un cahier d'écolier secret où la communauté ESIH écrit ses dédicaces de Saint-Valentin et d'amitié, de façon anonyme. Le logo doit être jeune, chaleureux et poétique, et rester lisible en icône d'onglet.",
   "adjectives": ["poétique", "complice", "jeune", "chaleureux"],
@@ -8,16 +8,16 @@
   "nav": ["Ekri", "Dedikas yo", "Konsèy"],
   "brand_color": "#9f1239",
   "greyscale": false,
-  "designer": "Kaye Dedikas",
+  "designer": "ESIH Dedikas",
   "round": 2,
   "final": true,
   "concepts": [
     {
       "name": "Kè ki pale",
-      "symbol": "master/kaye-dedikas-symbol.svg",
-      "lockup": "master/kaye-dedikas-horizontal.svg",
-      "symbol_on_tile": "master/kaye-dedikas-symbol-reversed.svg",
-      "lockup_on_dark": "master/kaye-dedikas-horizontal-white.svg",
+      "symbol": "master/esih-dedikas-symbol.svg",
+      "lockup": "master/esih-dedikas-horizontal.svg",
+      "symbol_on_tile": "master/esih-dedikas-symbol-reversed.svg",
+      "lockup_on_dark": "master/esih-dedikas-horizontal-white.svg",
       "tile_color": "#9f1239",
       "idea": "Les lignes du cœur s'en échappent : les mots qu'on ne garde plus pour soi.",
       "rationale": [

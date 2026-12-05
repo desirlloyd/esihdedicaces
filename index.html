@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kaye Dedikas • Sen Valentin & Zanmitay ESIH</title>
-    <meta name="description" content="Kaye Dedikas ESIH : ekri yon ti mo dous, yon deklarasyon oswa yon mèsi pou Sen Valentin ak Zanmitay, 100% anonim." />
+    <title>ESIH Dedikas</title>
+    <meta name="description" content="ESIH Dedikas : ekri yon ti mo dous, yon deklarasyon oswa yon mèsi pou Sen Valentin ak Zanmitay, 100% anonim." />
     <meta name="theme-color" content="#9f1239" />
     <link rel="icon" href="assets/brand/favicon.ico" sizes="48x48" />
     <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
@@ -127,10 +127,9 @@
 
       /* LOGO : KÈ KI PALE (senbòl + non) */
       .brand-lockup {
-        --mark-h: 64px;
+        --mark-h: 76px;
         display: inline-flex;
         align-items: center;
-        gap: calc(var(--mark-h) * 0.12);
         margin-bottom: 26px;
         text-decoration: none;
         border-radius: 12px;
@@ -147,12 +146,6 @@
         height: var(--mark-h);
         flex-shrink: 0;
         overflow: visible;
-      }
-
-      .brand-wordmark {
-        height: calc(var(--mark-h) * 0.62);
-        width: auto;
-        display: block;
       }
 
       /* Kè a desine an premye, answit liy yo chape soti ladan l : mo yo kite kè a */
@@ -182,7 +175,7 @@
 
       @media (max-width: 640px) {
         .brand-lockup {
-          --mark-h: 50px;
+          --mark-h: 60px;
           margin-bottom: 18px;
         }
       }
@@ -261,7 +254,7 @@
         border-radius: 4px;
         z-index: -1;
         transform: rotate(-1deg);
-        clip-path: inset(0 calc((1 - var(--underline-progress, 1)) * 100%) 0 0);
+        clip-path: inset(0 0 0 calc((1 - var(--underline-progress, 1)) * 100%));
       }
 
       /* ANIMASYON MOTION DESIGN POU TIT LA */
@@ -303,7 +296,7 @@
         width: 100%;
       }
 
-      /* Soulinye a trase de goch a dwat, li efase nan menm sans lan */
+      /* Soulinye a parèt de dwat a goch dèyè fil la, li efase de goch a dwat lè fil la remonte */
       .hero-title .highlight-cursive {
         transition: --underline-progress 0.6s cubic-bezier(0.65, 0, 0.35, 1);
       }
@@ -328,21 +321,29 @@
         white-space: nowrap;
       }
 
-      .kw-heart {
-        position: absolute;
-        top: -0.38em;
-        left: 0;
-        width: 0.42em;
-        height: 0.42em;
-        color: var(--accent-rose);
-        opacity: 0;
-        pointer-events: none;
+      /* FIL KÈ A : liy deyò logo a kontinye desann pou l vin soulinye mo yo */
+      .hero-section > .hero-title {
+        z-index: 1;
       }
 
-      .kw-heart svg {
-        display: block;
+      .ke-thread {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
+        overflow: visible;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .ke-thread-path {
+        fill: none;
+        stroke: var(--brand-ke);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        /* pathLength="1" : 1 = tout fil la ; ofset 1 = fil la kache */
+        stroke-dasharray: 1 3;
+        stroke-dashoffset: 1;
       }
 
 
@@ -400,6 +401,20 @@
         pointer-events: none;
         border-radius: 8px;
         opacity: 0.85;
+      }
+
+      /* FILIGRAN LOGO A : anprent fen nan kwen papye a, anba liy yo ak tèks la */
+      .sheet-watermark {
+        position: absolute;
+        right: 26px;
+        bottom: 96px;
+        width: 170px;
+        height: 170px;
+        color: var(--brand-ke);
+        opacity: 0.07;
+        transform: rotate(-8deg);
+        pointer-events: none;
+        z-index: 1;
       }
 
       /* MAJ WOUJ VÈTIKAL KAYE A */
@@ -516,10 +531,11 @@
       }
 
       .stamp-inner-art svg {
-        width: 22px;
-        height: 22px;
-        fill: var(--accent-rose);
-        margin-bottom: 2px;
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0; /* kolòn flex la pa dwe kraze logo a */
+        color: var(--brand-ke);
+        margin-bottom: 1px;
       }
 
       .stamp-postmark-waves {
@@ -1145,36 +1161,87 @@
       }
 
       /* PIYE PAJ LA */
+      /* PYE PAJ : yon sèl siyati ki mennen sou pòtfolyo a */
       footer.page-footer {
-        margin-top: 20px;
-        text-align: center;
-        font-size: 0.9rem;
-        color: var(--ink-subtle);
+        margin-top: 28px;
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
+        justify-content: center;
         position: relative;
         z-index: 3;
       }
 
-      footer.page-footer a {
-        color: var(--ink-rose);
+      .footer-credit {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        border-radius: 9999px;
+        color: var(--ink-subtle);
+        font-size: 0.86rem;
+        font-weight: 400;
         text-decoration: none;
-        font-weight: 700;
         transition: color 0.2s ease;
       }
 
-      footer.page-footer a:hover {
-        color: var(--ink-burgundy);
-        text-decoration: underline;
+      .footer-mark {
+        width: 18px;
+        height: 18px;
+        color: var(--brand-ke);
+        flex-shrink: 0;
       }
 
-      .footer-tagline {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 0.84rem;
+      .footer-credit-name {
+        position: relative;
+        isolation: isolate;
+        font-family: 'Caveat', cursive;
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--brand-ke);
+      }
+
+      /* Menm bann woz ak tit la : li trase lè w pase sou siyati a */
+      .footer-credit-name::after {
+        content: '';
+        position: absolute;
+        left: -3px;
+        right: -3px;
+        bottom: 1px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(251, 113, 133, 0.32);
+        z-index: -1;
+        transform: rotate(-1.5deg) scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      .footer-credit-arrow {
+        font-size: 0.8rem;
+        color: var(--brand-ke);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .footer-credit:hover,
+      .footer-credit:focus-visible {
+        color: var(--ink-burgundy);
+      }
+
+      .footer-credit:hover .footer-credit-name::after,
+      .footer-credit:focus-visible .footer-credit-name::after {
+        transform: rotate(-1.5deg) scaleX(1);
+      }
+
+      .footer-credit:hover .footer-credit-arrow,
+      .footer-credit:focus-visible .footer-credit-arrow {
+        transform: translate(2px, -2px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .footer-credit-name::after,
+        .footer-credit-arrow {
+          transition: none;
+        }
       }
 
       /* Mesaj la monte epi disparèt tankou fèy la ap pati nan bwat la */
@@ -1217,9 +1284,6 @@
       @media (prefers-reduced-motion: reduce) {
         .hero-title .highlight-cursive {
           transition: none;
-        }
-        .kw-heart {
-          display: none;
         }
 
         /* Pa gen bouk ni deplasman dekoratif */
@@ -1321,6 +1385,18 @@
           height: 14px;
         }
 
+        .stamp-inner-art svg {
+          width: 24px;
+          height: 24px;
+        }
+
+        .sheet-watermark {
+          width: 118px;
+          height: 118px;
+          right: 14px;
+          bottom: 104px;
+        }
+
         .scrapbook-postage-stamp {
           width: 62px;
           height: 74px;
@@ -1330,6 +1406,13 @@
 
         .hero-title {
           font-size: 1.85rem;
+        }
+
+        /* Sou telefòn, de fraz yo kase menm jan : pati kursif la toujou sou dezyèm liy */
+        .hero-title .highlight-cursive {
+          display: block;
+          width: fit-content;
+          margin: 0.06em auto 0;
         }
 
 
@@ -1372,7 +1455,7 @@
     <div class="page-wrapper">
       <!-- AN-TÈT & AKWÒCH ÉMOSYONÈL (AN KREYÒL AYISYEN) -->
       <header class="hero-section">
-        <a class="brand-lockup is-drawing" href="./" aria-label="Kaye Dedikas ESIH">
+        <a class="brand-lockup is-drawing" href="./" aria-label="ESIH Dedikas">
           <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
             <g fill="none" stroke="currentColor" stroke-width="6.43" stroke-linecap="round" stroke-linejoin="round">
               <path class="brand-mark-heart" pathLength="1" d="M108.24 100.6 A30.84 30.84 0 1 0 53.68 120.31 L101.65 178.03 A8.57 8.57 0 0 0 114.83 178.03 L162.8 120.31 A30.84 30.84 0 1 0 108.24 100.6"/>
@@ -1380,7 +1463,6 @@
               <path class="brand-mark-line" pathLength="1" d="M107.95 53.02 A56.54 56.54 0 0 0 33.92 136.73 L81.89 194.46 A34.27 34.27 0 0 0 134.6 194.46 L235.13 73.48"/>
             </g>
           </svg>
-          <img class="brand-wordmark" src="assets/brand/kaye-dedikas-wordmark.svg" alt="" width="605" height="157" />
         </a>
         <h1 class="hero-title">
           <span class="sr-only">Pa kite pawòl yo rete nan kè w. — Lage kò w, pale ak tout kè w!</span>
@@ -1399,6 +1481,9 @@
             </span>
           </span>
         </h1>
+        <svg class="ke-thread" aria-hidden="true" focusable="false">
+          <path class="ke-thread-path" id="keThread" pathLength="1" d="" />
+        </svg>
       </header>
 
       <!-- ESPAS TRAVAY LA : FÈY KAYE ESKOLÈ & PLIM DORE -->
@@ -1419,11 +1504,24 @@
             <div class="binder-hole"></div>
           </div>
 
+          <!-- FILIGRAN : logo a anprente nan papye a, tankou yon papye a lèt ofisyèl -->
+          <svg class="sheet-watermark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="6.43" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M108.24 100.6 A30.84 30.84 0 1 0 53.68 120.31 L101.65 178.03 A8.57 8.57 0 0 0 114.83 178.03 L162.8 120.31 A30.84 30.84 0 1 0 108.24 100.6"/>
+              <path d="M108.33 69.74 A43.69 43.69 0 0 0 43.8 128.52 L91.77 186.25 A21.42 21.42 0 0 0 124.71 186.25 L206.63 87.67"/>
+              <path d="M107.95 53.02 A56.54 56.54 0 0 0 33.92 136.73 L81.89 194.46 A34.27 34.27 0 0 0 134.6 194.46 L235.13 73.48"/>
+            </g>
+          </svg>
+
           <!-- TIMB POSTAL VINTAJ LA -->
           <div class="scrapbook-postage-stamp" aria-hidden="true">
             <div class="stamp-inner-art">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              <!-- Timb ofisyèl ESIH Dedikas la : se logo a ki enprime sou li -->
+              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M112.48 96.28 A36.18 36.18 0 1 0 48.47 119.4 L104.75 187.12 A10.05 10.05 0 0 0 120.2 187.12 L176.48 119.4 A36.18 36.18 0 1 0 112.48 96.28"/>
+                  <path d="M123.68 59.0 A60.3 60.3 0 1 0 29.92 134.82 L86.2 202.53 A34.17 34.17 0 0 0 138.75 202.53 L239.99 80.72"/>
+                </g>
               </svg>
               <span>14 FEV</span>
               <span>ESIH 2026</span>
@@ -1486,7 +1584,7 @@
                         <ellipse cx="7.5" cy="12" rx="1.8" ry="1.1"/>
                         <ellipse cx="16.5" cy="12" rx="1.8" ry="1.1"/>
                       </svg>
-                      <span>100% Anonim (Mistè total, pesonn pap konnen)</span>
+                      <span>100% Anonim</span>
                     </label>
                   </div>
                   <div>
@@ -1617,14 +1715,17 @@
 
       <!-- PIYE PAJ LA -->
       <footer class="page-footer">
-        <div class="footer-tagline">
-          <span>Kanpis ESIH</span>
-          <span>•</span>
-          <span>Selebrasyon Sen Valentin & Bèl Zanmitay 2026</span>
-        </div>
-        <div>
-          Fèt ak anpil kè pa <a href="https://wanguycalvert.netlify.app/" target="_blank" rel="noopener">C.W</a> • Bwat sekrè pou tout bèl ti mo 🌸
-        </div>
+        <a class="footer-credit" href="https://desirlloydbj.netlify.app/" target="_blank" rel="noopener" aria-label="Siyen DLBJ : wè pòtfolyo a (nouvo onglè)">
+          <svg class="footer-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M112.48 96.28 A36.18 36.18 0 1 0 48.47 119.4 L104.75 187.12 A10.05 10.05 0 0 0 120.2 187.12 L176.48 119.4 A36.18 36.18 0 1 0 112.48 96.28"/>
+              <path d="M123.68 59.0 A60.3 60.3 0 1 0 29.92 134.82 L86.2 202.53 A34.17 34.17 0 0 0 138.75 202.53 L239.99 80.72"/>
+            </g>
+          </svg>
+          <span class="footer-credit-label">Siyen</span>
+          <span class="footer-credit-name">DLBJ</span>
+          <span class="footer-credit-arrow" aria-hidden="true">↗</span>
+        </a>
       </footer>
     </div>
 
@@ -1659,7 +1760,6 @@
         let anchorEl = null;
         let anchorWords = [];
         let punctMask = null;
-        let heartEl = null;
         let holdTimer = null;
         let running = false;
         let paused = false;
@@ -1686,10 +1786,7 @@
           const ke = makeWord('kè');
           const w = makeWord('w');
           punctMask = makeWord('.');
-          heartEl = document.createElement('span');
-          heartEl.className = 'kw-heart';
-          heartEl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
-          anchorEl.append(ke, document.createTextNode(' '), w, punctMask, heartEl);
+          anchorEl.append(ke, document.createTextNode(' '), w, punctMask);
           anchorWords = [ke.firstChild, w.firstChild];
         }
 
@@ -1719,8 +1816,12 @@
           return fresh;
         }
 
-        function setUnderline(on) {
-          if (cursiveEl) cursiveEl.style.setProperty('--underline-progress', on ? '1' : '0');
+        function setUnderline(on, timing) {
+          if (!cursiveEl) return;
+          cursiveEl.style.transitionDuration = timing ? timing.duration + 'ms' : '';
+          cursiveEl.style.transitionDelay = timing ? timing.delay + 'ms' : '';
+          cursiveEl.style.transitionTimingFunction = timing && timing.easing ? timing.easing : '';
+          cursiveEl.style.setProperty('--underline-progress', on ? '1' : '0');
         }
 
         function rise(el, delay) {
@@ -1738,42 +1839,180 @@
           ).finished.catch(() => {});
         }
 
-        // Ti kè a bat yon sèl fwa sou « kè » lè fraz la fin poze
-        function beatHeart() {
-          const ke = anchorWords[0].parentElement;
-          heartEl.style.left = (ke.offsetLeft + ke.offsetWidth * 0.62) + 'px';
-          heartEl.animate(
+        // ---- FIL KÈ A ---------------------------------------------------------
+        // Liy deyò logo a (bout ke a nan viewBox 256) kontinye, fè yon gwo koub
+        // sou bò dwat, epi l vin poze anba mo kursif yo pou l sèvi soulinye.
+        const headerEl = stageEl.closest('.hero-section');
+        const markEl = headerEl ? headerEl.querySelector('.brand-mark') : null;
+        const threadEl = document.getElementById('keThread');
+        const MARK_TIP = { x: 235.13, y: 73.48 };            // bout liy deyò a
+        const MARK_DIR = { x: 0.6389, y: -0.7693 };           // direksyon ke a
+        const MARK_STROKE = 6.43;                             // epesè liy logo a (/256)
+        const UNDERLINE_TILT = -2.5 * Math.PI / 180;          // -1.5deg tèks + -1deg bann
+        const DRAW_MS = 1150;
+        const RETRACT_MS = 520;
+        const DRAW_EASE = [0.45, 0, 0.25, 1];
+        const RETRACT_EASE = [0.55, 0, 0.75, 0.2];
+        const LOGO_DRAWN_MS = 1650;                           // logo a fin desine (CSS)
+        const startedAt = performance.now();
+        let threadShown = false;
+        let threadBusy = false;
+        let threadFrac = 0.5;                                 // pòsyon koub la sou tout fil la
+
+        const css = (e) => `cubic-bezier(${e.join(',')})`;
+
+        // Tan (0-1) kote yon cubic-bezier rive nan yon pwogrè bay
+        function timeAtProgress(progress, e) {
+          const bz = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+          let lo = 0, hi = 1;
+          for (let i = 0; i < 24; i++) {
+            const mid = (lo + hi) / 2;
+            const t = mid; // paramèt bezier
+            if (bz(t, e[1], e[3]) < progress) lo = mid; else hi = mid;
+          }
+          return bz((lo + hi) / 2, e[0], e[2]);
+        }
+
+        function layoutThread() {
+          if (!threadEl || !markEl || !cursiveEl || !headerEl) return false;
+          const H = headerEl.getBoundingClientRect();
+          const M = markEl.getBoundingClientRect();
+          if (!M.width || !H.width) return false;
+          const k = M.width / 256;
+          const p0 = { x: M.left - H.left + MARK_TIP.x * k, y: M.top - H.top + MARK_TIP.y * k };
+
+          // Bann soulinye a : kalkile nan kowòdone lokal epi vire l menm jan ak CSS la
+          const C = cursiveEl.getBoundingClientRect();
+          const cx = C.left - H.left + C.width / 2;
+          const cy = C.top - H.top + C.height / 2;
+          const w = cursiveEl.offsetWidth;
+          const h = cursiveEl.offsetHeight;
+          const cos = Math.cos(UNDERLINE_TILT), sin = Math.sin(UNDERLINE_TILT);
+          const at = (lx, ly) => ({ x: cx + lx * cos - ly * sin, y: cy + lx * sin + ly * cos });
+          const ly = h / 2 - 6;                               // mitan bann woz la
+          const right = at(w / 2 + 2, ly);
+          const left = at(-w / 2 - 2, ly);
+
+          // Koub la : soti nan ke logo a nan menm direksyon an, fè yon gwo bouk sou dwat,
+          // desann vètikal, epi vire an kwochèt pou l rive sou bout dwat soulinye a.
+          const vw = document.documentElement.clientWidth - H.left;   // bò dwat fenèt la
+          const r = Math.max(8, Math.min(34, (vw - right.x - 14) * 0.9)); // reyon kwochèt la
+          const q = { x: right.x + r, y: right.y - r };                  // kote fil la kòmanse vire
+          const dist = Math.hypot(q.x - p0.x, q.y - p0.y);
+          const a = Math.min(80, dist * 0.35);
+          const c1 = { x: p0.x + MARK_DIR.x * a, y: p0.y + MARK_DIR.y * a };
+          const c2 = { x: q.x, y: q.y - Math.min(110, dist * 0.45) };
+          const k4 = 0.5523 * r;                                          // ark sèk an cubic
+          const h1 = { x: q.x, y: q.y + k4 };
+          const h2 = { x: right.x + k4, y: right.y };
+          const f = (n) => n.toFixed(1);
+          threadEl.setAttribute('d',
+            `M${f(p0.x)} ${f(p0.y)} C${f(c1.x)} ${f(c1.y)} ${f(c2.x)} ${f(c2.y)} ${f(q.x)} ${f(q.y)} ` +
+            `C${f(h1.x)} ${f(h1.y)} ${f(h2.x)} ${f(h2.y)} ${f(right.x)} ${f(right.y)} L${f(left.x)} ${f(left.y)}`);
+          threadEl.style.strokeWidth = (MARK_STROKE * k).toFixed(2) + 'px';
+
+          // longè koub la (echantiyon) kont longè soulinye a
+          const cubicLen = (P0, P1, P2, P3) => {
+            let len = 0, prev = P0;
+            for (let i = 1; i <= 32; i++) {
+              const t = i / 32, u = 1 - t;
+              const pt = {
+                x: u * u * u * P0.x + 3 * u * u * t * P1.x + 3 * u * t * t * P2.x + t * t * t * P3.x,
+                y: u * u * u * P0.y + 3 * u * u * t * P1.y + 3 * u * t * t * P2.y + t * t * t * P3.y
+              };
+              len += Math.hypot(pt.x - prev.x, pt.y - prev.y);
+              prev = pt;
+            }
+            return len;
+          };
+          const lc = cubicLen(p0, c1, c2, q) + cubicLen(q, h1, h2, right);
+          const lu = Math.hypot(right.x - left.x, right.y - left.y);
+          threadFrac = lc / (lc + lu);
+          return true;
+        }
+
+        function setThreadOffset(v) {
+          if (!threadEl) return;
+          threadEl.getAnimations().forEach((an) => an.cancel());
+          threadEl.style.strokeDashoffset = String(v);
+        }
+
+        // Fil la desann soti nan logo a ; bann woz la swiv li lè l rive anba mo yo
+        async function drawThread(gen) {
+          if (!layoutThread()) { setUnderline(true); return; }
+          const wait0 = LOGO_DRAWN_MS - (performance.now() - startedAt);
+          if (wait0 > 0) await wait(wait0);
+          if (gen !== generation) return;
+          threadBusy = true;
+          const tBand = timeAtProgress(threadFrac, DRAW_EASE) * DRAW_MS;
+          setUnderline(true, { delay: Math.round(tBand), duration: Math.round(DRAW_MS - tBand), easing: css([0.33, 1, 0.68, 1]) });
+          const anim = threadEl.animate(
+            [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+            { duration: DRAW_MS, easing: css(DRAW_EASE), fill: 'forwards' }
+          );
+          await anim.finished.catch(() => {});
+          threadBusy = false;
+          if (gen !== generation) return;
+          setThreadOffset(0);
+          threadShown = true;
+          pulseMark();
+        }
+
+        // Fil la remonte nan logo a : soulinye a efase an premye, answit koub la
+        async function retractThread() {
+          if (!threadEl || !threadShown) { setUnderline(false); return; }
+          threadBusy = true;
+          const tBand = timeAtProgress(1 - threadFrac, RETRACT_EASE) * RETRACT_MS;
+          setUnderline(false, { delay: 0, duration: Math.round(tBand), easing: 'linear' });
+          const anim = threadEl.animate(
+            [{ strokeDashoffset: 0 }, { strokeDashoffset: 1 }],
+            { duration: RETRACT_MS, easing: css(RETRACT_EASE), fill: 'forwards' }
+          );
+          await anim.finished.catch(() => {});
+          setThreadOffset(1);
+          threadShown = false;
+          threadBusy = false;
+        }
+
+        // Logo a bat yon sèl fwa lè fil la fin poze anba mo yo
+        function pulseMark() {
+          if (!markEl) return;
+          markEl.animate(
             [
-              { opacity: 0, transform: 'translate(-50%, 30%) scale(0.2)' },
-              { opacity: 1, transform: 'translate(-50%, -10%) scale(1.25)', offset: 0.3 },
-              { opacity: 1, transform: 'translate(-50%, -20%) scale(1)', offset: 0.55 },
-              { opacity: 0, transform: 'translate(-50%, -70%) scale(0.9)' }
+              { transform: 'scale(1)' },
+              { transform: 'scale(1.08)', offset: 0.35 },
+              { transform: 'scale(0.98)', offset: 0.7 },
+              { transform: 'scale(1)' }
             ],
-            { duration: 1300, easing: 'ease-out' }
+            { duration: 620, easing: 'ease-out' }
           );
         }
 
         async function intro(gen) {
           running = true;
+          setThreadOffset(1);
+          threadShown = false;
           const fresh = buildPhrase(phraseIndex);
           setUnderline(false);
           const all = [...fresh, ...anchorWords, punctMask.firstChild];
           const done = all.map((el, i) => rise(el, i * RISE_STAGGER));
           await Promise.all(done);
           if (gen !== generation) return;
-          setUnderline(true);
-          beatHeart();
+          await drawThread(gen);
+          if (gen !== generation) return;
           running = false;
           scheduleNext();
         }
 
         async function swap(gen) {
           running = true;
-          // 1. ansyen mo yo desann anba liy lan (sof « kè w »)
-          setUnderline(false);
+          // 1. fil la remonte nan logo a pandan ansyen mo yo desann (sof « kè w »)
           const old = [...activeEl.querySelectorAll('.mw-in')]
             .filter((el) => !anchorWords.includes(el));
-          await Promise.all(old.map((el, i) => drop(el, i * DROP_STAGGER)));
+          await Promise.all([
+            retractThread(),
+            ...old.map((el, i) => drop(el, 120 + i * DROP_STAGGER))
+          ]);
           if (gen !== generation) return;
 
           // 2. FLIP : « kè w » glise soti nan ansyen plas li pou ale nan nouvo plas li
@@ -1796,9 +2035,9 @@
           await Promise.all(entering.map((el, i) => rise(el, 180 + i * RISE_STAGGER)));
           if (gen !== generation) return;
 
-          // 4. soulinye a trase, ti kè a bat
-          setUnderline(true);
-          beatHeart();
+          // 4. fil la desann ankò soti nan logo a pou l soulinye nouvo fraz la
+          await drawThread(gen);
+          if (gen !== generation) return;
           running = false;
           scheduleNext();
         }
@@ -1813,12 +2052,19 @@
         function showStatic() {
           buildPhrase(phraseIndex);
           activeEl.querySelectorAll('.mw-in').forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
-          setUnderline(true);
+          setUnderline(true, { delay: 0, duration: 0 });
+          // San mouvman : fil la la deja, li konekte logo a ak mo yo
+          if (layoutThread()) {
+            setThreadOffset(0);
+            threadShown = true;
+          }
         }
 
         function start() {
           generation++;
           clearTimeout(holdTimer);
+          threadBusy = false;
+          running = false;
           if (!anchorEl) makeAnchor();
           if (motionQuery.matches) {
             phraseIndex = 0;
@@ -1838,6 +2084,14 @@
             paused = false;
             if (!running) scheduleNext();
           }
+        }
+
+        // Lè paj la chanje lajè (oswa polis la chaje), fil la swiv mo yo
+        if ('ResizeObserver' in window && headerEl) {
+          new ResizeObserver(() => {
+            // pathLength="1" : menm si fil la ap trase, nou ka chanje fòm li san sote
+            if (threadShown || threadBusy) layoutThread();
+          }).observe(headerEl);
         }
 
         if ('IntersectionObserver' in window) {

@@ -1,4 +1,4 @@
-# Kaye Dedikas ESIH — Saint-Valentin & Zanmitay
+# ESIH Dedikas — Saint-Valentin & Zanmitay
 
 > *« Pa kite pawòl yo rete nan kè w. »*
 
