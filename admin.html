@@ -725,6 +725,258 @@
 
       .control-actions .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
+      /* ================================================================
+         DOSYE ADMIN : katab kraft (diferan de fèy kaye biyè yo)
+         ================================================================ */
+      .admin-folder {
+        --kraft: #ecd6ae;
+        --kraft-deep: #d9bb87;
+        --kraft-ink: #5a3b1c;
+        width: 100%;
+        max-width: 980px;
+        position: relative;
+        padding-top: 46px;
+        filter: drop-shadow(0 14px 28px rgba(90, 59, 28, 0.16)) drop-shadow(0 2px 3px rgba(90, 59, 28, 0.12));
+      }
+
+      .folder-tab {
+        position: absolute;
+        top: 0;
+        left: 28px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 26px 6px 22px;
+        background: var(--kraft);
+        border-radius: 14px 18px 0 0;
+        clip-path: polygon(0 100%, 0 14px, 6px 4px, 18px 0, calc(100% - 30px) 0, calc(100% - 18px) 6px, 100% 100%);
+      }
+
+      .folder-title {
+        font-family: 'Fraunces', serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--kraft-ink);
+        white-space: nowrap;
+      }
+
+      .admin-folder .live-pill { margin-left: 0; font-size: 1.1rem; color: #7a5a35; }
+
+      .folder-body {
+        position: relative;
+        background:
+          radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
+          repeating-linear-gradient(115deg, rgba(120, 80, 30, 0.035) 0 2px, transparent 2px 7px),
+          var(--kraft);
+        border-radius: 4px 16px 16px 16px;
+        padding: 30px 30px 26px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 var(--kraft-deep);
+      }
+
+      /* Tanpon lank wouj « Konfidansyèl » */
+      .folder-stamp {
+        position: absolute;
+        top: 18px;
+        right: 24px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px 5px 8px;
+        border: 2.5px solid rgba(190, 18, 60, 0.72);
+        border-radius: 8px;
+        color: rgba(190, 18, 60, 0.78);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transform: rotate(-6deg);
+        pointer-events: none;
+        mix-blend-mode: multiply;
+      }
+
+      .folder-stamp svg { width: 22px; height: 22px; }
+
+      /* Etikèt chif yo : ti fich blan kole sou katab la */
+      .stat-tags {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin: 6px 180px 22px 0;
+      }
+
+      .stat-tag {
+        position: relative;
+        background: #fffdf7;
+        border-radius: 10px;
+        padding: 12px 14px 10px;
+        box-shadow: 0 1px 0 rgba(90, 59, 28, 0.12), 0 6px 14px rgba(90, 59, 28, 0.1);
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 2px;
+      }
+
+      .stat-tag::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--kraft);
+        box-shadow: inset 1px 1px 2px rgba(90, 59, 28, 0.35);
+      }
+
+      .stat-tag dt {
+        font-family: 'Caveat', cursive;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #7a5a35;
+        line-height: 1.1;
+      }
+
+      .stat-tag dd {
+        font-family: 'Fraunces', serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--ink-burgundy);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stat-tag:first-child { background: var(--ink-burgundy); }
+      .stat-tag:first-child dt { color: #fecdd3; }
+      .stat-tag:first-child dd { color: #fff; }
+      .stat-tag:first-child::before { background: #fda4af; box-shadow: none; }
+
+      /* Bann etikèt blan pou rechèch ak lòd */
+      .folder-tools {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .label-strip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 16px;
+        background: #fffdf7;
+        border-radius: 12px;
+        box-shadow: inset 0 0 0 1px rgba(90, 59, 28, 0.14);
+        color: #7a5a35;
+        transition: box-shadow 0.2s ease;
+      }
+
+      .label-strip:focus-within { box-shadow: inset 0 0 0 2px var(--ink-rose); }
+
+      .label-strip input,
+      .label-strip select {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--ink-navy);
+      }
+
+      .label-strip input::placeholder { color: #8a7358; }
+
+      .label-strip select {
+        appearance: none;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--ink-burgundy);
+        padding-right: 22px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23be123c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center;
+      }
+
+      .strip-label {
+        font-family: 'Caveat', cursive;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #7a5a35;
+      }
+
+      .folder-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      /* Seleksyon segmante : yon sèl bouton aktif */
+      .segmented {
+        display: inline-flex;
+        padding: 4px;
+        gap: 2px;
+        background: rgba(90, 59, 28, 0.12);
+        border-radius: 999px;
+      }
+
+      .segmented .chip {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--kraft-ink);
+        padding: 8px 16px;
+        min-height: 36px;
+        border-radius: 999px;
+        line-height: 1;
+        background: transparent;
+        transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .segmented .chip:hover { color: var(--ink-burgundy); background: rgba(255, 255, 255, 0.45); }
+
+      .segmented .chip[aria-pressed="true"] {
+        background: #fffdf7;
+        background-image: none;
+        color: var(--ink-rose);
+        box-shadow: 0 1px 3px rgba(90, 59, 28, 0.2);
+      }
+
+      .admin-folder .result-count {
+        font-family: 'Caveat', cursive;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--kraft-ink);
+      }
+
+      .folder-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 16px;
+        border-top: 1.5px dashed rgba(90, 59, 28, 0.25);
+      }
+
+      .folder-actions .paper-btn { border-color: rgba(90, 59, 28, 0.18); }
+
+      @media (max-width: 760px) {
+        .stat-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-right: 0; margin-top: 52px; }
+      }
+
+      @media (max-width: 640px) {
+        .folder-tab { left: 14px; padding: 0 16px 6px 14px; gap: 10px; }
+        .folder-title { font-size: 1rem; }
+        .folder-body { padding: 22px 16px 20px; }
+        .folder-stamp { top: 14px; right: 14px; }
+        .stat-tags { gap: 10px; margin-top: 46px; }
+        .stat-tag dd { font-size: 1.6rem; }
+        .folder-tools { grid-template-columns: 1fr; }
+        .folder-actions .paper-btn { flex: 1 1 auto; }
+      }
+
       /* ---------------- BIYÈ YO : ti fèy kaye ---------------- */
       .notes-grid {
         width: 100%;
@@ -1221,6 +1473,8 @@
         }
       }
     </style>
+      <link rel="stylesheet" href="assets/desk-motion.css?v=20261205" />
+    <script src="assets/desk-motion.js?v=20261205" defer></script>
   </head>
   <body>
     <div class="page-wrapper">
@@ -1316,100 +1570,61 @@
       <!-- ============== TABLO DE BÒ ============== -->
       <main class="dashboard" id="adminDashboard" hidden>
 
-        <section class="notebook-sheet control-sheet" aria-labelledby="controlTitle">
-          <div class="washi-tape washi-tape-left" aria-hidden="true"></div>
-          <div class="washi-tape washi-tape-right" aria-hidden="true"></div>
-          <div class="notebook-margin-line" aria-hidden="true"></div>
-          <div class="binder-holes" aria-hidden="true">
-            <div class="binder-hole"></div><div class="binder-hole"></div><div class="binder-hole"></div>
+        <!-- DOSYE ADMIN : yon katab kraft, pa yon fèy kaye -->
+        <section class="admin-folder" aria-labelledby="controlTitle">
+          <div class="folder-tab">
+            <h2 class="folder-title" id="controlTitle">Bwat dedikas yo</h2>
+            <span class="live-pill" id="livePill" role="status">
+              <span class="live-dot" aria-hidden="true"></span><span id="liveText">N ap konekte…</span>
+            </span>
           </div>
-          <svg class="sheet-watermark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <g fill="none" stroke="currentColor" stroke-width="6.43" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M108.24 100.6 A30.84 30.84 0 1 0 53.68 120.31 L101.65 178.03 A8.57 8.57 0 0 0 114.83 178.03 L162.8 120.31 A30.84 30.84 0 1 0 108.24 100.6"/>
-              <path d="M108.33 69.74 A43.69 43.69 0 0 0 43.8 128.52 L91.77 186.25 A21.42 21.42 0 0 0 124.71 186.25 L206.63 87.67"/>
-              <path d="M107.95 53.02 A56.54 56.54 0 0 0 33.92 136.73 L81.89 194.46 A34.27 34.27 0 0 0 134.6 194.46 L235.13 73.48"/>
-            </g>
-          </svg>
-          <div class="scrapbook-postage-stamp" aria-hidden="true">
-            <div class="stamp-inner-art">
+
+          <div class="folder-body">
+            <div class="folder-stamp" aria-hidden="true">
               <svg viewBox="0 0 256 256" focusable="false">
-                <g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+                <g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M112.48 96.28 A36.18 36.18 0 1 0 48.47 119.4 L104.75 187.12 A10.05 10.05 0 0 0 120.2 187.12 L176.48 119.4 A36.18 36.18 0 1 0 112.48 96.28"/>
                   <path d="M123.68 59.0 A60.3 60.3 0 1 0 29.92 134.82 L86.2 202.53 A34.17 34.17 0 0 0 138.75 202.53 L239.99 80.72"/>
                 </g>
               </svg>
-              <span>ADMIN</span>
-            </div>
-          </div>
-
-          <div class="sheet-content">
-            <h2 class="sheet-heading" id="controlTitle">
-              Bwat dedikas yo
-              <span class="live-pill" id="livePill" role="status">
-                <span class="live-dot" aria-hidden="true"></span><span id="liveText">N ap konekte…</span>
-              </span>
-            </h2>
-
-            <div class="stats-row" aria-label="Estatistik">
-              <span class="stat">Total <b id="statTotal">0</b></span>
-              <span class="stat">Jodi a <b id="statToday">0</b></span>
-              <span class="stat">7 dènye jou <b id="statWeek">0</b></span>
-              <span class="stat">Anonim <b id="statAnon">0%</b></span>
+              <span>Konfidansyèl</span>
             </div>
 
-            <div class="toolbar">
-              <div class="lined-field-group">
-                <div class="recipient-line-wrap">
-                  <label for="searchInput" class="lined-field-prompt">Chèche :</label>
-                  <input type="search" id="searchInput" class="lined-field-input" placeholder="Moun, mesaj, siyati… (peze « / »)" autocomplete="off" />
-                </div>
-              </div>
-              <div class="lined-field-group">
-                <div class="recipient-line-wrap">
-                  <label for="sortSelect" class="lined-field-prompt">Lòd :</label>
-                  <select id="sortSelect" class="sort-select">
-                    <option value="desc">Pi resan anvan</option>
-                    <option value="asc">Pi ansyen anvan</option>
-                  </select>
-                </div>
-              </div>
+            <dl class="stat-tags" aria-label="Estatistik">
+              <div class="stat-tag"><dt>Total</dt><dd id="statTotal">0</dd></div>
+              <div class="stat-tag"><dt>Jodi a</dt><dd id="statToday">0</dd></div>
+              <div class="stat-tag"><dt>7 dènye jou</dt><dd id="statWeek">0</dd></div>
+              <div class="stat-tag"><dt>Anonim</dt><dd id="statAnon">0%</dd></div>
+            </dl>
+
+            <div class="folder-tools">
+              <label class="label-strip label-search">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span class="sr-only">Chèche</span>
+                <input type="search" id="searchInput" placeholder="Chèche yon moun, yon mesaj, yon siyati…  ( / )" autocomplete="off" />
+              </label>
+              <label class="label-strip label-sort">
+                <span class="strip-label">Lòd</span>
+                <select id="sortSelect">
+                  <option value="desc">Pi resan anvan</option>
+                  <option value="asc">Pi ansyen anvan</option>
+                </select>
+              </label>
             </div>
 
-            <div class="filters">
-              <div class="chip-row" role="group" aria-label="Filtre pa kategori">
-                <span class="chip-row-label" aria-hidden="true">Kategori :</span>
-                <span id="categoryChips" style="display: contents;"></span>
-              </div>
-              <div class="chip-row" role="group" aria-label="Filtre pa siyati">
-                <span class="chip-row-label" aria-hidden="true">Siyati :</span>
+            <div class="folder-row">
+              <div class="segmented" role="group" aria-label="Filtre pa siyati">
                 <button type="button" class="chip" data-anon="all" aria-pressed="true">Tout</button>
                 <button type="button" class="chip" data-anon="anon" aria-pressed="false">Anonim</button>
                 <button type="button" class="chip" data-anon="signed" aria-pressed="false">Siyen</button>
               </div>
+              <span class="result-count" id="resultCount" aria-live="polite"></span>
             </div>
 
-            <div class="control-actions">
-              <span class="result-count" id="resultCount" aria-live="polite"></span>
-              <div class="btn-group">
-                <button type="button" class="paper-btn" id="refreshBtn">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-                  </svg>
-                  Rafrechi
-                </button>
-                <button type="button" class="paper-btn" id="exportBtn">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-                  </svg>
-                  Ekspòte CSV
-                </button>
-                <button type="button" class="paper-btn" id="selectModeBtn" aria-pressed="false">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                  </svg>
-                  Chwazi plizyè
-                </button>
-              </div>
+            <div class="folder-actions">
+              <button type="button" class="paper-btn" id="refreshBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Rafrechi</button>
+              <button type="button" class="paper-btn" id="exportBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Ekspòte CSV</button>
+              <button type="button" class="paper-btn" id="selectModeBtn" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Chwazi plizyè</button>
             </div>
           </div>
         </section>
@@ -1468,13 +1683,12 @@
     </dialog>
 
     <script type="module">
-      import { supabase } from "./supabase-client.js";
+      import { supabase } from "./supabase-client.js?v=20261205";
 
       /* ------------------------------------------------------------------
          KONSTAN & ETA
          ------------------------------------------------------------------ */
-      const CATEGORIES = ["Kout Foud", "Bon Zanmi", "Sekrè Dous", "Pou Tèt Mwen", "Konpliman & Mèsi"];
-      const COLUMNS = "id, text, name, recipient, category, is_anonymous, created_at";
+      const COLUMNS = "id, text, name, recipient, is_anonymous, created_at";
       const PAGE_SIZE = 24;
       const UNDO_MS = 6000;
       const LIMITS = { text: 500, name: 35, recipient: 60 };
@@ -1482,7 +1696,6 @@
       const state = {
         all: [],
         q: "",
-        category: "all",
         anon: "all",
         sort: "desc",
         limit: PAGE_SIZE,
@@ -1543,7 +1756,6 @@
         text: row.text || "",
         name: row.name || "Anonim",
         recipient: row.recipient || "Yon moun espesyal",
-        category: row.category || "Kout Foud",
         is_anonymous: !!row.is_anonymous,
         created_at: row.created_at
       });
@@ -1626,7 +1838,6 @@
         loginCard.hidden = true;
         dashboard.hidden = false;
         logoutBtn.hidden = false;
-        renderCategoryChips();
         loadAll();
         startRealtime();
       }
@@ -1810,11 +2021,10 @@
       function visible() {
         const q = fold(state.q.trim());
         const list = live().filter((m) => {
-          if (state.category !== "all" && m.category !== state.category) return false;
           if (state.anon === "anon" && !m.is_anonymous) return false;
           if (state.anon === "signed" && m.is_anonymous) return false;
           if (!q) return true;
-          return fold(`${m.text} ${m.recipient} ${m.name} ${m.category}`).includes(q);
+          return fold(`${m.text} ${m.recipient} ${m.name}`).includes(q);
         });
         const dir = state.sort === "asc" ? 1 : -1;
         return list.sort((a, b) => dir * (new Date(a.created_at) - new Date(b.created_at)));
@@ -1831,37 +2041,8 @@
         const anon = list.filter((m) => m.is_anonymous).length;
         $("statAnon").textContent = list.length ? `${Math.round((anon / list.length) * 100)}%` : "0%";
 
-        const counts = Object.fromEntries(CATEGORIES.map((c) => [c, 0]));
-        list.forEach((m) => { if (m.category in counts) counts[m.category]++; });
-        document.querySelectorAll("#categoryChips .chip").forEach((chip) => {
-          const c = chip.dataset.category;
-          const n = c === "all" ? list.length : counts[c];
-          chip.querySelector("small").textContent = n;
-          chip.setAttribute("aria-pressed", String(state.category === c));
-          chip.hidden = c !== "all" && n === 0 && state.category !== c;
-        });
         document.querySelectorAll("[data-anon]").forEach((chip) => {
           chip.setAttribute("aria-pressed", String(chip.dataset.anon === state.anon));
-        });
-      }
-
-      function renderCategoryChips() {
-        const wrap = $("categoryChips");
-        if (wrap.childElementCount) return;
-        ["all", ...CATEGORIES].forEach((c) => {
-          wrap.append(el("button", {
-            type: "button",
-            class: "chip",
-            dataset: { category: c },
-            "aria-pressed": String(state.category === c)
-          }, c === "all" ? "Tout" : c, el("small", { text: "0" })));
-        });
-        wrap.addEventListener("click", (e) => {
-          const chip = e.target.closest(".chip");
-          if (!chip) return;
-          state.category = chip.dataset.category;
-          state.limit = PAGE_SIZE;
-          render();
         });
       }
 
@@ -1881,7 +2062,7 @@
             el("span", { class: "sr-only", text: `Chwazi biyè pou ${m.recipient}` })
           ),
           el("div", { class: "note-head" },
-            el("span", { class: "note-category", text: m.category }),
+            el("span", { class: "note-category", text: m.is_anonymous ? "Anonim" : "Siyen" }),
             state.newIds.has(m.id) ? el("span", { class: "note-new", text: "Nouvo" }) : null,
             el("time", { class: "note-date", datetime: m.created_at, text: formatDate(m.created_at) })
           ),
@@ -1916,10 +2097,6 @@
           count.classList.toggle("is-over", textarea.value.length >= LIMITS.text - 20);
         });
 
-        const select = el("select", { id: ids.cat, name: "category", class: "sort-select" },
-          CATEGORIES.map((c) => el("option", { value: c, selected: c === m.category, text: c }))
-        );
-
         const anonBox = el("input", { type: "checkbox", name: "is_anonymous", checked: m.is_anonymous });
         anonBox.addEventListener("change", () => {
           nameGroup.hidden = anonBox.checked;
@@ -1939,12 +2116,6 @@
             count
           ),
           nameGroup,
-          el("div", { class: "lined-field-group" },
-            el("div", { class: "recipient-line-wrap" },
-              el("label", { for: ids.cat, class: "lined-field-prompt", text: "Kategori :" }),
-              select
-            )
-          ),
           el("p", { class: "edit-error", role: "alert", hidden: true }),
           el("div", { class: "edit-buttons" },
             el("button", { type: "button", class: "paper-btn", "data-action": "cancel-edit", text: "Anile" }),
@@ -2007,7 +2178,6 @@
 
       function resetFilters() {
         state.q = "";
-        state.category = "all";
         state.anon = "all";
         state.limit = PAGE_SIZE;
         $("searchInput").value = "";
@@ -2064,7 +2234,6 @@
         const isAnon = form.elements.is_anonymous.checked;
         const name = form.elements.name.value.trim();
         const recipient = form.elements.recipient.value.trim() || "Yon moun espesyal";
-        const category = form.elements.category.value;
 
         const fail = (msg, field) => {
           errorEl.textContent = msg;
@@ -2074,14 +2243,12 @@
         if (!text) return fail("Mesaj la pa ka vid.", "text");
         if (text.length > LIMITS.text) return fail(`Mesaj la depase ${LIMITS.text} lèt.`, "text");
         if (!isAnon && !name) return fail("Mete yon non pou siyati a, oswa koche « 100% Anonim ».", "name");
-        if (!CATEGORIES.includes(category)) return fail("Chwazi yon kategori ki valid.", "category");
 
         const patch = {
           text,
           recipient: recipient.slice(0, LIMITS.recipient),
           name: isAnon ? "Anonim" : name.slice(0, LIMITS.name),
-          is_anonymous: isAnon,
-          category
+          is_anonymous: isAnon
         };
 
         errorEl.hidden = true;
@@ -2257,14 +2424,13 @@
           if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
           return `"${s.replace(/"/g, '""')}"`;
         };
-        const header = ["Dat", "Pou", "Mesaj", "Siyati", "Anonim", "Kategori"];
+        const header = ["Dat", "Pou", "Mesaj", "Siyati", "Anonim"];
         const lines = rows.map((m) => [
           new Date(m.created_at).toLocaleString("fr-FR"),
           m.recipient,
           m.text,
           m.is_anonymous ? "Anonim" : m.name,
-          m.is_anonymous ? "Wi" : "Non",
-          m.category
+          m.is_anonymous ? "Wi" : "Non"
         ].map(cell).join(";"));
         const csv = "﻿" + [header.map(cell).join(";"), ...lines].join("\r\n");
         const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));

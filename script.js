@@ -2,7 +2,7 @@
 let supabasePromise = null;
 const getSupabase = () => {
     if (!supabasePromise) {
-        supabasePromise = import('./supabase-client.js')
+        supabasePromise = import('./supabase-client.js?v=20261205')
             .then(m => m.supabase)
             .catch(err => {
                 supabasePromise = null;
@@ -47,12 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const defaultBtnLabel = btnText ? btnText.textContent : 'Voye Biyè a';
     let isSending = false;
     let successTimer = null;
-
-    // Jwenn kategori ki chwazi a
-    const getSelectedCategory = () => {
-        const checked = document.querySelector('input[name="category"]:checked');
-        return checked ? checked.value : 'Kout Foud';
-    };
 
     // Jwenn opsyon anonima a
     const getAnonymityMode = () => {
@@ -237,7 +231,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     text,
                     name: senderName,
                     recipient: recipientName,
-                    category: getSelectedCategory(),
                     is_anonymous: isAnon
                 })
                 .abortSignal(controller.signal));

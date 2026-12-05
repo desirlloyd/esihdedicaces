@@ -1,0 +1,88 @@
+/* Fon vivan : tach koulè ki flote, fil kè ki desine tèt yo, ti kè ki monte.
+   Sèlman transform/opacity/stroke-dashoffset : lejè pou GPU a. */
+.desk-motion {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+body { background-image: none !important; isolation: isolate; }
+
+.desk-blob {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  opacity: 0.85;
+  will-change: transform;
+  animation: deskDrift var(--d, 28s) ease-in-out infinite alternate;
+}
+.desk-blob.b1 { left: -12vmax; top: -14vmax; background: radial-gradient(circle, rgba(254, 205, 211, 0.75), transparent 62%); --d: 26s; }
+.desk-blob.b2 { right: -14vmax; top: -6vmax; background: radial-gradient(circle, rgba(254, 215, 170, 0.6), transparent 62%); --d: 32s; animation-delay: -8s; }
+.desk-blob.b3 { left: 20vw; bottom: -20vmax; background: radial-gradient(circle, rgba(255, 228, 230, 0.8), transparent 62%); --d: 36s; animation-delay: -14s; }
+.desk-blob.b4 { right: -10vmax; bottom: -12vmax; background: radial-gradient(circle, rgba(253, 164, 175, 0.35), transparent 62%); --d: 30s; animation-delay: -20s; }
+
+@keyframes deskDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); }
+  100% { transform: translate3d(-4vmax, 7vmax, 0) scale(0.94); }
+}
+
+/* Fil kè yo : menm trè ak logo a, yo desine epi defèt tou dousman */
+.desk-threads { position: absolute; inset: 0; width: 100%; height: 100%; }
+.desk-threads path {
+  fill: none;
+  stroke: #9f1239;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.16;
+  vector-effect: non-scaling-stroke;
+  animation: deskThread var(--d, 18s) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.desk-threads path:nth-child(2) { --d: 22s; animation-delay: -7s; opacity: 0.12; }
+.desk-threads path:nth-child(3) { --d: 26s; animation-delay: -13s; stroke: #f43f5e; opacity: 0.12; }
+
+@keyframes deskThread {
+  0%   { stroke-dashoffset: 1; }
+  45%, 55% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
+}
+
+/* Ti kè ki monte tankou mo ki soti nan kè a */
+.desk-heart {
+  position: absolute;
+  bottom: -60px;
+  left: var(--x);
+  width: var(--s, 22px);
+  height: var(--s, 22px);
+  color: #be123c;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: deskRise var(--d, 20s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.desk-heart svg { width: 100%; height: 100%; display: block; }
+
+@keyframes deskRise {
+  0%   { transform: translate3d(0, 0, 0) rotate(-8deg); opacity: 0; }
+  10%  { opacity: 0.22; }
+  50%  { transform: translate3d(28px, -55vh, 0) rotate(6deg); }
+  85%  { opacity: 0.16; }
+  100% { transform: translate3d(-18px, -112vh, 0) rotate(-6deg); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .desk-heart:nth-of-type(n + 5) { display: none; }
+  .desk-threads path:nth-child(3) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-blob, .desk-threads path, .desk-heart { animation: none !important; }
+  .desk-threads path { stroke-dashoffset: 0; opacity: 0.08; }
+  .desk-heart { display: none; }
+}
