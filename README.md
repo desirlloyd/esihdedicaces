@@ -258,12 +258,22 @@ Pour pointer le site vers la stack locale, remplacer temporairement l'URL et la 
 
 ## 10. Déploiement
 
-Le site étant statique, il suffit d'héberger les fichiers `index.html`, `admin.html`, `script.js` et `supabase-client.js` sur n'importe quel hébergeur statique (GitHub Pages, Netlify, Vercel, Cloudflare Pages…). Aucune commande de build.
+Le site est prêt pour **Netlify** (`netlify.toml` à la racine).
 
-Après déploiement :
+- **Build :** `npm run build` (script `scripts/build.mjs`) copie seulement les fichiers du site dans `dist/` : `index.html`, `admin.html`, `script.js`, `supabase-client.js`, `favicon.ico`, `robots.txt` et `assets/`. Le kit du logo, les captures et `node_modules` ne sont pas publiés.
+- **Dossier publié :** `dist`. Node 22, sans les devDependencies (`NPM_FLAGS=--omit=dev`).
+- **En-têtes :** politique de sécurité du contenu (Google Fonts, jsDelivr et Supabase autorisés), `nosniff`, `DENY` pour les iframes, HSTS. `/admin` n'est jamais indexé ni mis en cache ; les icônes de `assets/brand/` sont en cache 7 jours.
+- **`/admin`** fonctionne sans `.html`.
 
-- Ajouter l'URL du site dans Supabase → **Authentication → URL Configuration** (Site URL / Redirect URLs).
-- Vérifier que les deux migrations sont appliquées sur le projet distant.
+Mettre en ligne :
+
+1. Sur Netlify : **Add new site → Import an existing project → GitHub**, choisir `desirlloyd/esihdedicaces`, branche `main`. Les réglages sont lus dans `netlify.toml`.
+2. Après le premier déploiement, ajouter l'URL Netlify dans Supabase → **Authentication → URL Configuration** (Site URL / Redirect URLs).
+3. Vérifier que toutes les migrations de `supabase/migrations/` sont appliquées sur le projet distant.
+
+Tester le build en local : `npm run build`, puis ouvrir `dist/` avec un serveur statique (`python -m http.server 3000 -d dist`).
+
+Quand `script.js`, `supabase-client.js` ou `assets/desk-motion.*` changent, changer aussi la version `?v=` dans les liens pour que les navigateurs prennent la nouvelle copie.
 
 ---
 

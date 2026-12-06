@@ -2,10 +2,8 @@
   "name": "esihdedicaces",
   "version": "1.0.0",
   "scripts": {
-    "start": "python -m http.server 3000"
-  },
-  "dependencies": {
-    "firebase": "^12.9.0"
+    "start": "python -m http.server 3000",
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
     "supabase": "^3.4.0"

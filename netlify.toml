@@ -1,0 +1,39 @@
+# ESIH Dedikas : site statique (HTML/CSS/JS) + Supabase. Pas de framework.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Le CLI Supabase (devDependency) n'est pas nécessaire au déploiement
+  NPM_FLAGS = "--omit=dev"
+
+# /admin sans l'extension
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+# --- En-têtes de sécurité pour tout le site -----------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://hssynorpylrszmpogkpq.supabase.co wss://hssynorpylrszmpogkpq.supabase.co https://cdn.jsdelivr.net; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+# L'espace admin ne doit jamais être indexé
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+# Icônes et logo : cache long (ils changent rarement)
+[[headers]]
+  for = "/assets/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

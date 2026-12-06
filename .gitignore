@@ -8,3 +8,7 @@ Thumbs.db
 shots/
 .taste-skill/
 .claude/
+
+# Sortie du build Netlify
+dist/
+.netlify/
