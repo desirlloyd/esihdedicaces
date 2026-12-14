@@ -218,6 +218,79 @@
     </svg>`;
   }
 
+  // Kopi fèy la an 4 panno 3D (ak tèks moun nan te ekri), pou nou ka pliye l tout bon :
+  // anwo-goch fiks, anba-goch pliye sou li ; kolòn dwat la (ak anba-dwat) pliye sou goch la.
+  function buildFoldPaper(W, H) {
+    const realFields = [...sheet.querySelectorAll('input, textarea')];
+    const tpl = sheet.cloneNode(true);
+    tpl.classList.remove('is-animating', 'is-entering');
+    tpl.removeAttribute('style');
+
+    const slice = (ox, oy) => {
+      const c = tpl.cloneNode(true);
+      c.classList.add('fold-clone');
+      c.inert = true;
+      Object.assign(c.style, { width: `${W}px`, height: `${H}px`, left: `${-ox}px`, top: `${-oy}px` });
+      c.querySelectorAll('input, textarea').forEach((f, i) => {
+        const src = realFields[i];
+        if (!src) return;
+        if (f.type === 'radio' || f.type === 'checkbox') {
+          f.name = `fold-${f.name}`;
+          f.checked = src.checked;
+        } else {
+          f.value = src.value;
+        }
+      });
+      return c;
+    };
+    const el = (cls, css) => {
+      const d = document.createElement('div');
+      d.className = cls;
+      if (css) Object.assign(d.style, css);
+      return d;
+    };
+    const face = (cls, content) => {
+      const d = el(`fold-face ${cls}`);
+      if (content) d.appendChild(content);
+      const dim = document.createElement('i');
+      dim.className = 'fold-dim';
+      d.appendChild(dim);
+      return d;
+    };
+    const half = { width: `${W / 2}px`, height: `${H / 2}px` };
+
+    const paper = el('fold-paper', { width: `${W}px`, height: `${H}px` });
+    const colL = el('fold-col', { ...half, left: '0px', top: '0px' });
+    const flapL = el('fold-flap');
+    const colR = el('fold-col fold-col-r', { ...half, left: `${W / 2}px`, top: '0px' });
+    const flapR = el('fold-flap');
+
+    const tl = face('front', slice(0, 0));
+    const blFront = face('front', slice(0, H / 2));
+    const blBack = face('back back-x');
+    const trFront = face('front', slice(W / 2, 0));
+    const trBack = face('back back-y');
+    const brFront = face('front', slice(W / 2, H / 2));
+    const brBack = face('back back-x');
+
+    flapL.append(blFront, blBack);
+    flapR.append(brFront, brBack);
+    colL.append(tl, flapL);
+    colR.append(trFront, trBack, flapR);
+    paper.append(colL, colR);
+
+    const dim = (f) => f.querySelector('.fold-dim');
+    return {
+      paper, colL, colR, flaps: [flapL, flapR],
+      dims: {
+        fold1In: [dim(blFront), dim(brFront)],
+        fold1Out: [dim(blBack), dim(brBack)],
+        fold2In: [dim(trFront), dim(brBack)],
+        fold2Out: [dim(trBack)]
+      }
+    };
+  }
+
   function playSend({ onHidden } = {}) {
     if (!canAnimate()) return Promise.resolve(false);
     let hiddenDone = false;
@@ -229,26 +302,30 @@
 
     return new Promise((resolve) => {
       let overlay = null;
-      let shade = null;
       try {
         const r = sheet.getBoundingClientRect();
+        const W = sheet.offsetWidth;
+        const H = sheet.offsetHeight;
         const vh = window.innerHeight;
         const vw = document.documentElement.clientWidth;
-        // Tout bagay rive nan mitan pati fèy la ki vizib sou ekran an
-        const vTop = Math.max(r.top, 0);
-        const vBot = Math.min(r.bottom, vh);
-        const cy = vBot > vTop ? (vTop + vBot) / 2 : vh / 2;
-        const cx = r.left + r.width / 2;
 
+        // Fèy la leve, li vin nan mitan ekran an nan yon gwosè ki antre nèt
+        const s = Math.min(1, (vw * 0.86) / W, (vh * 0.66) / H);
+        const startLeft = r.left + r.width / 2 - W / 2;
+        const startTop = r.top + r.height / 2 - H / 2;
+        const liftX = vw / 2 - (startLeft + W / 2);
+        const liftY = vh * 0.4 - (startTop + H / 2);
+
+        // Anvlòp la : pi ba sou ekran an ; lèt pliye a (an 4) antre ladan l kouche
         const envW = Math.round(Math.min(300, vw * 0.66));
         const envH = Math.round(envW * 0.64);
-        const envLeft = cx - envW / 2;
-        const envTop = Math.min(cy - envH / 2 + envH * 0.3, vh - envH - 16);
+        const envLeft = vw / 2 - envW / 2;
+        const envTop = Math.min(vh * 0.7 - envH / 2, vh - envH - 16);
         const flapH = envH * 0.56;
-        const letterW = envW * 0.84;
-        const letterH = envH * 0.72;
-        const letterLeft = envW * 0.08;
-        const letterTop = envH * 0.2;
+        const letterTop = envH * 0.14;
+        const letterH = envH * 0.78;
+        const letterW = Math.min(envW * 0.88, letterH * (H / W));
+        const letterLeft = (envW - letterW) / 2;
         const sealSize = envW * 0.22;
         const sealTop = flapH - sealSize * 0.62;
 
@@ -263,39 +340,50 @@
             <div class="post-env-front"></div>
             <div class="post-env-seal" style="left:${(envW - sealSize) / 2}px;top:${sealTop}px;width:${sealSize}px;height:${sealSize}px">${sealSvg()}</div>
           </div>`;
+        const fold = buildFoldPaper(W, H);
+        Object.assign(fold.paper.style, { left: `${startLeft}px`, top: `${startTop}px` });
+        overlay.appendChild(fold.paper);   // fèy la pase devan anvlòp la
         document.body.appendChild(overlay);
+
         const env = overlay.querySelector('.post-env');
         const flap = overlay.querySelector('.post-env-flap');
         const letter = overlay.querySelector('.post-env-letter');
         const seal = overlay.querySelector('.post-env-seal');
+        const { paper, colL, colR, flaps, dims } = fold;
 
-        shade = document.createElement('div');
-        shade.className = 'sheet-fold-shade';
-        sheet.appendChild(shade);
         sheet.classList.add('is-animating');
+        gsap.set(paper, { autoAlpha: 0, rotation: -0.25, transformOrigin: '50% 50%' });
+        // Ti dekalaj z pou kouch pliye yo pa goumen ak sa ki anba yo
+        gsap.set(flaps, { z: 1, transformOrigin: '50% 0%' });
+        gsap.set(colR, { z: 2, transformOrigin: '0% 50%' });
+        gsap.set(flap, { rotationX: 180, zIndex: 1 });
+        gsap.set([letter, seal], { autoAlpha: 0 });
+        gsap.set(env, { autoAlpha: 0, y: 50, scale: 0.92 });
 
-        const originY = clamp(0, r.height, cy - r.top);
         const finalCx = envLeft + letterLeft + letterW / 2;
         const finalCy = envTop + letterTop + letterH / 2;
 
-        gsap.set(flap, { rotationX: 180, zIndex: 1 });
-        gsap.set([letter, seal], { autoAlpha: 0 });
-        gsap.set(env, { autoAlpha: 0, y: 40, scale: 0.92 });
+        // 1. Kopi 3D a pran plas vrè fèy la (menm kote, menm gwosè) ; fòmilè a vide anba l
+        const takeSheet = () => {
+          gsap.set(paper, { autoAlpha: 1 });
+          gsap.set(sheet, { autoAlpha: 0 });
+          gsap.set(sheet, { clearProps: 'transform,transformOrigin' });
+          hidden();
+        };
 
-        // Fèy la pliye : nou ranplase l ak yon ti lèt menm gwosè a nan kouch anvlòp la
-        const swap = () => {
-          const s = sheet.getBoundingClientRect();
+        // 2. Fèy pliye an 4 la vin yon sèl ti lèt plat nan kouch anvlòp la
+        const takeLetter = () => {
+          const q = colL.getBoundingClientRect();
           gsap.set(letter, {
             autoAlpha: 1,
-            x: s.left + s.width / 2 - finalCx,
-            y: s.top + s.height / 2 - finalCy,
-            scaleX: s.width / letterW,
-            scaleY: s.height / letterH
+            zIndex: 6,
+            x: q.left + q.width / 2 - finalCx,
+            y: q.top + q.height / 2 - finalCy,
+            rotation: 90,
+            scaleX: q.height / letterW,
+            scaleY: q.width / letterH
           });
-          gsap.set(sheet, { autoAlpha: 0 });
-          shade.remove();
-          gsap.set(sheet, { clearProps: 'transform' });
-          hidden();
+          gsap.set(paper, { autoAlpha: 0 });
         };
 
         const splashDots = Array.from({ length: 7 }, () => {
@@ -330,27 +418,51 @@
           }
         });
 
+        const FOLD = 0.8;          // yon pli
+        const F1 = 1.0;            // premye pli : anba monte sou anwo
+        const F2 = F1 + FOLD + 0.3; // dezyèm pli : dwat vin sou goch
+        const ENV = F2 + FOLD + 0.1;
+        const IN = ENV + 0.45;      // lèt la ale nan anvlòp la
+        const SEAL = IN + 1.05;     // klapè a fèmen
+
         tl
           // Kout tanpon : fèy la peze yon ti kras
-          .to(sheet, { scale: 0.985, transformOrigin: `50% ${originY}px`, duration: 0.09, ease: 'power2.out' }, 0)
+          .to(sheet, { scale: 0.985, duration: 0.09, ease: 'power2.out' }, 0)
           .to(sheet, { scale: 1, duration: 0.14, ease: 'power2.out' }, 0.09)
-          // Pliye an twa
-          .to(shade, { opacity: 1, duration: 0.25 }, 0.2)
-          .to(sheet, { scaleY: 0.67, rotationX: 14, transformPerspective: 1400, duration: 0.3, ease: 'power2.inOut' }, 0.25)
-          .to(sheet, { scaleY: 0.34, rotationX: -8, duration: 0.3, ease: 'power2.inOut' }, 0.55)
-          .to(sheet, { scaleX: 0.9, rotationX: 0, duration: 0.2, ease: 'power2.out' }, 0.85)
-          // Anvlòp la parèt, louvri
-          .to(env, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.6)' }, 0.5)
-          .call(swap, null, 1.07)
-          // Lèt la vin anwo anvlòp la epi l glise antre ladan l
-          .to(letter, { x: 0, y: -envH * 0.78, scaleX: 1, scaleY: 1, duration: 0.55, ease: 'power2.inOut' }, 1.08)
-          .to(letter, { y: 0, duration: 0.32, ease: 'power2.in' }, 1.68)
+          .call(takeSheet, null, 0.24)
+          // Fèy la leve soti sou biwo a, li vin nan mitan
+          .to(paper, { x: liftX, y: liftY, scale: s, rotation: -1.5, duration: 0.65, ease: 'power2.inOut' }, 0.26)
+
+          // PLI 1 : mwatye anba a vire monte sou mwatye anwo a
+          .to(flaps, { rotationX: 180, duration: FOLD, ease: 'power2.inOut' }, F1)
+          .to(dims.fold1In, { opacity: 0.32, duration: FOLD / 2, ease: 'power1.in' }, F1)
+          .fromTo(dims.fold1Out, { opacity: 0.32 }, { opacity: 0, duration: FOLD / 2, ease: 'power1.out', immediateRender: false }, F1 + FOLD / 2)
+          // ti fèy la rete nan mitan pandan l ap pliye
+          .to(paper, { y: liftY + (H * s) / 4, rotation: 1, duration: 0.55, ease: 'power2.inOut' }, F1 + FOLD * 0.55)
+
+          // PLI 2 : kolòn dwat la vire sou kolòn goch la
+          .to(colR, { rotationY: -180, duration: FOLD, ease: 'power2.inOut' }, F2)
+          .to(dims.fold2In, { opacity: 0.28, duration: FOLD / 2, ease: 'power1.in' }, F2)
+          .fromTo(dims.fold2Out, { opacity: 0.28 }, { opacity: 0, duration: FOLD / 2, ease: 'power1.out', immediateRender: false }, F2 + FOLD / 2)
+          .to(paper, { x: liftX + (W * s) / 4, rotation: 0, duration: 0.55, ease: 'power2.inOut' }, F2 + FOLD * 0.55)
+          // Ti peze sou pli yo, tankou yon dwèt ki make yo
+          .to(paper, { scale: s * 0.97, duration: 0.12, ease: 'power1.out', yoyo: true, repeat: 1 }, F2 + FOLD + 0.02)
+
+          // Anvlòp la parèt anba a, klapè a louvri
+          .to(env, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, ENV - 0.2)
+          .call(takeLetter, null, ENV + 0.3)
+          // Lèt pliye a vire kouche epi l vin anwo ouvèti anvlòp la...
+          .to(letter, { x: 0, y: -envH * 0.95, rotation: 0, scaleX: 1, scaleY: 1, duration: 0.6, ease: 'power2.inOut' }, IN - 0.13)
+          .set(letter, { zIndex: 2 }, IN + 0.5)
+          // ...answit li glise antre nan pòch la
+          .to(letter, { y: 0, duration: 0.42, ease: 'power2.in' }, IN + 0.52)
+
           // Fèmen klapè a (li pase devan lèt la lè l fin vire mwatye)
-          .to(flap, { rotationX: 0, duration: 0.36, ease: 'power2.inOut' }, 2.0)
-          .set(flap, { zIndex: 4 }, 2.18)
+          .to(flap, { rotationX: 0, duration: 0.36, ease: 'power2.inOut' }, SEAL)
+          .set(flap, { zIndex: 4 }, SEAL + 0.18)
           // So sir la tonbe
-          .fromTo(seal, { scale: 2.4, rotation: -20, autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: 1, duration: 0.22, ease: 'power4.in' }, 2.4)
-          .to(seal, { scaleX: 1.12, scaleY: 0.88, duration: 0.07, yoyo: true, repeat: 1, ease: 'power1.out' }, 2.62)
+          .fromTo(seal, { scale: 2.4, rotation: -20, autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: 1, duration: 0.22, ease: 'power4.in' }, SEAL + 0.4)
+          .to(seal, { scaleX: 1.12, scaleY: 0.88, duration: 0.07, yoyo: true, repeat: 1, ease: 'power1.out' }, SEAL + 0.62)
           .fromTo(splashDots,
             { x: sx, y: sy, scale: 0.4, opacity: 1 },
             {
@@ -360,20 +472,19 @@
               duration: 0.45,
               ease: 'power3.out',
               immediateRender: false
-            }, 2.62)
-          .to(splashDots, { opacity: 0, duration: 0.25 }, 2.82)
-          .to(env, { keyframes: { x: [0, -3, 3, -2, 0] }, duration: 0.22, ease: 'none' }, 2.62)
+            }, SEAL + 0.62)
+          .to(splashDots, { opacity: 0, duration: 0.25 }, SEAL + 0.82)
+          .to(env, { keyframes: { x: [0, -3, 3, -2, 0] }, duration: 0.22, ease: 'none' }, SEAL + 0.62)
           // Anvlòp la vole al nan bwat sekrè a, li kite yon tras ti kè dèyè l
-          .to(env, { x: vw * 0.32, y: -(envTop + envH * 1.4), rotation: 14, scale: 0.42, duration: 0.95, ease: 'power2.in' }, 3.05)
-          .to(env, { autoAlpha: 0, duration: 0.25 }, 3.75)
-          .call(() => { entrance = playEntrance(true); }, null, 3.35);
+          .to(env, { x: vw * 0.32, y: -(envTop + envH * 1.4), rotation: 14, scale: 0.42, duration: 0.95, ease: 'power2.in' }, SEAL + 1.05)
+          .to(env, { autoAlpha: 0, duration: 0.25 }, SEAL + 1.75)
+          .call(() => { entrance = playEntrance(true); }, null, SEAL + 1.35);
 
-        for (let i = 0; i < 9; i++) tl.call(spawnHeart, null, 3.1 + i * 0.08);
+        for (let i = 0; i < 9; i++) tl.call(spawnHeart, null, SEAL + 1.1 + i * 0.08);
       } catch (err) {
         console.error('Animasyon anvlòp la pa mache :', err);
         if (overlay) overlay.remove();
-        if (shade) shade.remove();
-        gsap.set(sheet, { clearProps: 'transform,opacity,visibility' });
+        gsap.set(sheet, { clearProps: 'transform,transformOrigin,opacity,visibility' });
         sheet.classList.remove('is-animating');
         hidden();
         resolve(false);

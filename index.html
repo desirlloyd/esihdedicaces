@@ -1008,57 +1008,29 @@
         animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
 
-      /* BANÈ SIKSÈ */
-      .success-toast-banner {
+      /* KONFIMASYON VOYE : yon ti liy ekriti alamen anba bouton an (animasyon anvlòp la deja montre l) */
+      .feedback-slot-inner > .sent-note {
+        margin-top: 12px;
+      }
+
+      .sent-note {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 12px;
-        background: #ecfdf5;
-        border: 1px solid #6ee7b7;
-        border-radius: 10px;
-        padding: 14px 18px;
-        color: #065f46;
+        gap: 6px;
+        font-family: 'Caveat', cursive;
+        font-size: 1.3rem;
         font-weight: 600;
-        font-size: 0.95rem;
-        text-align: left;
-        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+        line-height: 1.2;
+        color: var(--ink-subtle);
+        text-align: center;
       }
 
-      /* Ti timb nan banè a ki resevwa so lapòs la : moman « Biyè a ale » */
-      .mini-stamp {
-        width: 34px;
-        height: 40px;
+      .sent-note svg {
+        width: 18px;
+        height: 18px;
         flex-shrink: 0;
-        overflow: visible;
-        transform: rotate(6deg);
-      }
-
-      .feedback-slot.is-open .mini-stamp {
-        animation: stampThunk 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
-      }
-
-      .mini-stamp .postmark path {
-        stroke-dasharray: 40;
-      }
-
-      .feedback-slot.is-open .mini-stamp .postmark path {
-        animation: postmarkDraw 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-      }
-
-      .feedback-slot.is-open .mini-stamp .postmark path:nth-child(1) { animation-delay: 0.32s; }
-      .feedback-slot.is-open .mini-stamp .postmark path:nth-child(2) { animation-delay: 0.4s; }
-      .feedback-slot.is-open .mini-stamp .postmark path:nth-child(3) { animation-delay: 0.48s; }
-
-      @keyframes stampThunk {
-        0%   { transform: rotate(6deg) scale(1); }
-        30%  { transform: rotate(2deg) scale(0.86); }
-        100% { transform: rotate(6deg) scale(1); }
-      }
-
-      @keyframes postmarkDraw {
-        from { stroke-dashoffset: 40; }
-        to   { stroke-dashoffset: 0; }
+        color: var(--ink-rose);
       }
 
       /* BANÈ ERÈ LÈ BIYÈ A PA KA PATI */
@@ -1171,17 +1143,28 @@
         z-index: 3;
       }
 
+      /* Siyati a se yon ti etikèt papye (bò pwentiye tankou timb fèy la) : li sanble yon bagay ou ka peze */
       .footer-credit {
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        padding: 6px 12px;
-        border-radius: 9999px;
+        padding: 7px 14px 9px;
+        border-radius: 6px;
+        background: var(--paper-bg);
+        border: 1.5px dashed rgba(244, 63, 94, 0.55);
+        box-shadow:
+          0 1px 2px rgba(76, 5, 25, 0.05),
+          0 6px 16px rgba(76, 5, 25, 0.07);
         color: var(--ink-subtle);
         font-size: 0.86rem;
         font-weight: 400;
         text-decoration: none;
-        transition: color 0.2s ease;
+        transform: rotate(-1.2deg);
+        transition:
+          color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .footer-mark {
@@ -1191,9 +1174,15 @@
         flex-shrink: 0;
       }
 
-      .footer-credit-name {
+      /* « Siyen D » + soulinye lank ki toujou la */
+      .footer-credit-text {
         position: relative;
-        isolation: isolate;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .footer-credit-name {
         font-family: 'Caveat', cursive;
         font-size: 1.35rem;
         font-weight: 700;
@@ -1201,23 +1190,84 @@
         color: var(--brand-ke);
       }
 
-      /* Menm bann woz ak tit la : li trase lè w pase sou siyati a */
-      .footer-credit-name::after {
-        content: '';
-        position: absolute;
-        left: -3px;
-        right: -3px;
-        bottom: 1px;
-        height: 6px;
-        border-radius: 3px;
-        background: rgba(251, 113, 133, 0.32);
-        z-index: -1;
-        transform: rotate(-1.5deg) scaleX(0);
-        transform-origin: left center;
-        transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+      .footer-dl-logo { display: block; width: auto; height: 22px; }
+
+      /* Ti flèch griyonnen nan maj la : yo tout pwente sou D a */
+      .footer-credit-name {
+        position: relative;
       }
 
-      .footer-dl-logo { display: block; width: auto; height: 22px; }
+      .footer-pointers {
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 1px);
+        width: 44px;
+        height: 22px;
+        margin-left: -22px;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      .footer-pointers path {
+        fill: none;
+        stroke: var(--accent-rose);
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .footer-pointers .ptr {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      /* Sou li oswa premye fwa li parèt : flèch yo pouse sou D a, youn apre lòt */
+      .footer-credit:hover .ptr-l,
+      .footer-credit:focus-visible .ptr-l { animation: ptrNudgeL 0.9s ease-in-out infinite; }
+      .footer-credit:hover .ptr-m,
+      .footer-credit:focus-visible .ptr-m { animation: ptrNudgeM 0.9s ease-in-out 0.12s infinite; }
+      .footer-credit:hover .ptr-r,
+      .footer-credit:focus-visible .ptr-r { animation: ptrNudgeR 0.9s ease-in-out 0.24s infinite; }
+
+      .footer-credit.is-greeting .ptr-l { animation: ptrNudgeL 0.6s ease-in-out 0.2s 2; }
+      .footer-credit.is-greeting .ptr-m { animation: ptrNudgeM 0.6s ease-in-out 0.3s 2; }
+      .footer-credit.is-greeting .ptr-r { animation: ptrNudgeR 0.6s ease-in-out 0.4s 2; }
+
+      @keyframes ptrNudgeL {
+        0%, 100% { transform: translate(0, 0); }
+        50%      { transform: translate(2.5px, 2.5px); }
+      }
+
+      @keyframes ptrNudgeM {
+        0%, 100% { transform: translate(0, 0); }
+        50%      { transform: translate(0, 3px); }
+      }
+
+      @keyframes ptrNudgeR {
+        0%, 100% { transform: translate(0, 0); }
+        50%      { transform: translate(-2.5px, 2.5px); }
+      }
+
+      .footer-ink-line {
+        position: absolute;
+        left: -3px;
+        bottom: -6px;
+        width: calc(100% + 6px);
+        height: 7px;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      .footer-ink-line path {
+        fill: none;
+        stroke: var(--accent-rose);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+        opacity: 0.6;
+        transition: opacity 0.2s ease, stroke 0.2s ease;
+      }
 
       .footer-credit-arrow {
         font-size: 0.8rem;
@@ -1225,14 +1275,27 @@
         transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
+      /* Sou li : etikèt la leve, plim nan retrase soulinye a, flèch la pouse */
       .footer-credit:hover,
       .footer-credit:focus-visible {
         color: var(--ink-burgundy);
+        border-color: var(--accent-rose);
+        transform: rotate(-1.2deg) translateY(-2px);
+        box-shadow:
+          0 3px 6px rgba(76, 5, 25, 0.07),
+          0 14px 28px rgba(76, 5, 25, 0.12);
       }
 
-      .footer-credit:hover .footer-credit-name::after,
-      .footer-credit:focus-visible .footer-credit-name::after {
-        transform: rotate(-1.5deg) scaleX(1);
+      .footer-credit:active {
+        transform: rotate(-1.2deg) translateY(0);
+        box-shadow: 0 1px 3px rgba(76, 5, 25, 0.08);
+      }
+
+      .footer-credit:hover .footer-ink-line path,
+      .footer-credit:focus-visible .footer-ink-line path {
+        opacity: 1;
+        stroke: var(--ink-rose);
+        animation: footerInkRedraw 0.5s cubic-bezier(0.65, 0, 0.35, 1);
       }
 
       .footer-credit:hover .footer-credit-arrow,
@@ -1240,10 +1303,48 @@
         transform: translate(2px, -2px);
       }
 
+      /* Premye fwa pye paj la parèt : kè a bat yon fwa, flèch la fè yon ti sote */
+      .footer-credit.is-greeting .footer-mark {
+        animation: footerBeat 0.7s ease-out 0.1s;
+      }
+
+      .footer-credit.is-greeting .footer-credit-arrow {
+        animation: footerHop 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.45s;
+      }
+
+      @keyframes footerInkRedraw {
+        from { stroke-dashoffset: 1; }
+        to   { stroke-dashoffset: 0; }
+      }
+
+      @keyframes footerBeat {
+        0%, 100% { transform: scale(1); }
+        30%      { transform: scale(1.25); }
+        60%      { transform: scale(0.92); }
+      }
+
+      @keyframes footerHop {
+        0%, 100% { transform: translate(0, 0); }
+        45%      { transform: translate(4px, -5px); }
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .footer-credit-name::after,
+        .footer-credit,
+        .footer-credit:hover,
+        .footer-credit:focus-visible,
+        .footer-credit:active {
+          transform: rotate(-1.2deg);
+          transition: color 0.2s ease, border-color 0.2s ease;
+        }
         .footer-credit-arrow {
           transition: none;
+        }
+        .footer-credit:hover .footer-ink-line path,
+        .footer-credit:focus-visible .footer-ink-line path,
+        .footer-credit.is-greeting .footer-mark,
+        .footer-credit.is-greeting .footer-credit-arrow,
+        .footer-credit .ptr {
+          animation: none !important;
         }
       }
 
@@ -1322,11 +1423,6 @@
         }
         .feedback-slot.is-open .feedback-slot-inner > * {
           animation-name: fadeOnly;
-        }
-        /* So lapòs la deja la, san timb la sote */
-        .feedback-slot.is-open .mini-stamp,
-        .feedback-slot.is-open .mini-stamp .postmark path {
-          animation: none;
         }
         .shake-field {
           animation: none;
@@ -1477,9 +1573,9 @@
         }, 9000);
       })();
     </script>
-    <link rel="stylesheet" href="assets/sheet-motion.css?v=20261213" />
+    <link rel="stylesheet" href="assets/sheet-motion.css?v=20261214" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-    <script src="assets/sheet-motion.js?v=20261213" defer></script>
+    <script src="assets/sheet-motion.js?v=20261214" defer></script>
   </head>
   <body>
 
@@ -1715,7 +1811,7 @@
               <!-- BANÈ LÈ MESAJ LA ALE AVÈK SIKSÈ -->
               <div class="feedback-slot" id="successSlot">
                 <div class="feedback-slot-inner">
-                  <div id="successMsg" class="success-toast-banner" role="status" aria-live="polite"></div>
+                  <div id="successMsg" class="sent-note" role="status" aria-live="polite"></div>
                 </div>
               </div>
 
@@ -1795,11 +1891,34 @@
               <path d="M123.68 59.0 A60.3 60.3 0 1 0 29.92 134.82 L86.2 202.53 A34.17 34.17 0 0 0 138.75 202.53 L239.99 80.72"/>
             </g>
           </svg>
-          <span class="footer-credit-label">Siyen</span>
-          <span class="footer-credit-name"><svg class="footer-dl-logo" viewBox="0 0 268 276" role="img" aria-label="DLBJ"><path fill="#0C0C0C" transform="translate(6 10)" d="M30 44H66V194H124A66 66 0 0 0 124 62H92V26H124A102 102 0 0 1 124 230H30Z"/></svg></span>
+          <span class="footer-credit-text">
+            <span class="footer-credit-label">Siyen</span>
+            <span class="footer-credit-name"><svg class="footer-pointers" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><g class="ptr ptr-l"><path d="M5 5 Q 10 18 21 23"/><path d="M15.5 22.8 L21 23 L18.6 17.9"/></g><g class="ptr ptr-m"><path d="M30 1.5 Q 27.5 11 30 21"/><path d="M26.6 17 L30 21 L32.9 16.6"/></g><g class="ptr ptr-r"><path d="M55 5 Q 50 18 39 23"/><path d="M44.5 22.8 L39 23 L41.4 17.9"/></g></svg><svg class="footer-dl-logo" viewBox="0 0 268 276" role="img" aria-label="DLBJ"><path fill="#0C0C0C" transform="translate(6 10)" d="M30 44H66V194H124A66 66 0 0 0 124 62H92V26H124A102 102 0 0 1 124 230H30Z"/></svg></span>
+            <svg class="footer-ink-line" viewBox="0 0 60 7" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1.5 4.2 C 9 1.8, 16 6.2, 24 4 S 39 1.6, 46 3.8 S 55 5.4, 58.5 2.6"/></svg>
+          </span>
           <span class="footer-credit-arrow" aria-hidden="true">↗</span>
         </a>
       </footer>
+      <!-- Premye fwa pye paj la parèt : ti siy pou montre siyati a se yon lyen -->
+      <script>
+        (function () {
+          var link = document.querySelector('.footer-credit');
+          if (!link || !('IntersectionObserver' in window)) return;
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var ready = window.deskIntro && window.deskIntro.ready ? window.deskIntro.ready : Promise.resolve();
+          ready.then(function () {
+            var io = new IntersectionObserver(function (entries) {
+              if (!entries[0].isIntersecting) return;
+              io.disconnect();
+              setTimeout(function () { link.classList.add('is-greeting'); }, 400);
+            }, { threshold: 1 });
+            io.observe(link);
+          });
+          link.addEventListener('animationend', function (e) {
+            if (e.target.classList && e.target.classList.contains('ptr-r')) link.classList.remove('is-greeting');
+          });
+        })();
+      </script>
     </div>
 
 
@@ -2206,6 +2325,6 @@
     </script>
 
     <!-- KONEKSYON FIREBASE -->
-    <script type="module" src="script.js?v=20261213"></script>
+    <script type="module" src="script.js?v=20261214"></script>
   </body>
 </html>

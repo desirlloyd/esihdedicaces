@@ -13,18 +13,8 @@ const getSupabase = () => {
 };
 
 const SEND_TIMEOUT_MS = 15000;
-// Ti timb ki resevwa so lapòs la nan banè siksè a (ranplase emoji 💌 a)
-const MINI_STAMP_SVG = `<svg class="mini-stamp" viewBox="0 0 34 40" aria-hidden="true">
-  <rect x="1" y="1" width="32" height="38" rx="2" fill="#ffffff" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="3 2"/>
-  <rect x="5" y="5" width="24" height="30" fill="#fff1f2" stroke="rgba(244,63,94,0.3)" stroke-width="0.8"/>
-  <path d="M17 26.5l-1.1-1C11.9 21.9 9.5 19.7 9.5 17c0-2.2 1.7-3.9 3.9-3.9 1.3 0 2.5.6 3.6 1.5 1.1-.9 2.3-1.5 3.6-1.5 2.2 0 3.9 1.7 3.9 3.9 0 2.7-2.4 4.9-6.4 8.5L17 26.5z" fill="#f43f5e"/>
-  <g class="postmark" fill="none" stroke="#be123c" stroke-width="1.3" stroke-linecap="round">
-    <path d="M12 9 Q19 4 26 9 T40 9"/>
-    <path d="M12 14 Q19 9 26 14 T40 14"/>
-    <path d="M12 19 Q19 14 26 19 T40 19"/>
-  </g>
-</svg>`;
-const SUCCESS_HTML = `${MINI_STAMP_SVG}<span><b>Biyè a ale !</b> Dedikas ou a byen glise nan bwat sekrè a ak anpil lanmou.</span>`;
+// Ti konfimasyon apre animasyon anvlòp la : moun nan ka verifye biyè a te byen pati
+const SUCCESS_HTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg><span>Biyè w la byen voye.</span>';
 
 document.addEventListener('DOMContentLoaded', () => {
     // Eleman nan fòmilè a
@@ -46,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const defaultBtnLabel = btnText ? btnText.textContent : 'Voye Biyè a';
     let isSending = false;
-    let successTimer = null;
 
     // Jwenn opsyon anonima a
     const getAnonymityMode = () => {
@@ -172,19 +161,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const showSuccess = () => {
         if (!successMsg || !successSlot) return;
-        clearTimeout(successTimer);
         successSlot.classList.remove('is-open');
         void successSlot.offsetWidth;
         successSlot.classList.add('is-open');
         // Kontni an mete apre plas la louvri pou lektè ekran yo anonse l
         requestAnimationFrame(() => { successMsg.innerHTML = SUCCESS_HTML; });
         setTimeout(() => successSlot.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' }), 120);
-        successTimer = setTimeout(async () => {
-            successSlot.classList.remove('is-open');
-            await wait(220);
-            if (!successSlot.classList.contains('is-open')) successMsg.textContent = '';
-        }, 6000);
     };
+
+    // Konfimasyon an rete la jiskaske moun nan kòmanse ekri yon lòt biyè
+    const hideSuccess = async () => {
+        if (!successSlot || !successSlot.classList.contains('is-open')) return;
+        successSlot.classList.remove('is-open');
+        await wait(220);
+        if (!successSlot.classList.contains('is-open')) successMsg.textContent = '';
+    };
+    [messageEl, recipientEl].forEach(el => el && el.addEventListener('input', hideSuccess));
 
     // Lank la monte epi disparèt anvan fèy la netwaye (moman « Biyè a ale » kontinye nan banè a)
     const recipientWrap = recipientEl ? recipientEl.closest('.recipient-line-wrap') : null;
