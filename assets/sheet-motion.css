@@ -1,0 +1,225 @@
+/* ==========================================================================
+   MOUVMAN FÈY LA (GSAP) : loader lank, fèy ki poze sou biwo a, anvlòp sele
+   Eta inisyal yo (klas sou <html>) mete pa ti script ki nan <head> la.
+   ========================================================================== */
+
+/* ---- LOADER : logo a ranpli ak lank pandan l ap flote -------------------- */
+.intro-loader {
+  display: none;
+}
+
+html.is-loading .intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+}
+
+html.is-loading body {
+  overflow: hidden;
+}
+
+/* Logo an-tèt la tann logo loader a vin poze sou li */
+html.is-loading .brand-mark {
+  visibility: hidden;
+}
+
+.intro-loader-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 44%, #fffaf3 0%, #f9f5f0 55%, #f1e8dc 100%);
+}
+
+.intro-loader-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.intro-loader-float {
+  width: 148px;
+  height: 148px;
+  will-change: transform;
+}
+
+.intro-loader-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.intro-ghost {
+  opacity: 0.13;
+}
+
+/* pathLength="1" : ofset 1 = liy la poko trase */
+.intro-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.intro-loader-shadow {
+  width: 92px;
+  height: 14px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(76, 5, 25, 0.22), rgba(76, 5, 25, 0));
+  will-change: transform, opacity;
+}
+
+.intro-loader-label {
+  margin: 0;
+  font-family: Caveat, cursive;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #881337;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---- ANTRE FÈY LA -------------------------------------------------------- */
+html.sheet-intro .notebook-sheet,
+html.sheet-intro .pen-stand-aside {
+  opacity: 0;
+}
+
+/* Tèks fòmilè a « ekri » sèlman lè fèy la fin poze */
+html.sheet-intro #dedicationForm > * {
+  animation-play-state: paused;
+}
+
+/* GSAP kontwole transform la : tranzisyon CSS la pa dwe ralanti chak imaj */
+.notebook-sheet.is-animating {
+  transition: none !important;
+  will-change: transform;
+}
+
+/* Liy ble yo parèt de goch a dwat */
+.notebook-sheet.is-entering::before {
+  clip-path: inset(0 calc((1 - var(--rules, 1)) * 100%) 0 0);
+}
+
+/* Lonbraj pli yo lè fèy la ap pliye an twa */
+.sheet-fold-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(76, 5, 25, 0) 0%,
+    rgba(76, 5, 25, 0.05) 29%,
+    rgba(76, 5, 25, 0.18) 33.2%,
+    rgba(255, 255, 255, 0.55) 33.6%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(76, 5, 25, 0) 61%,
+    rgba(76, 5, 25, 0.05) 62.5%,
+    rgba(76, 5, 25, 0.18) 66.5%,
+    rgba(255, 255, 255, 0.55) 66.9%,
+    rgba(255, 255, 255, 0) 71%
+  );
+}
+
+/* ---- ANVLÒP SELE A ------------------------------------------------------- */
+.post-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.post-env {
+  position: absolute;
+  perspective: 900px;
+  will-change: transform;
+}
+
+.post-env > * {
+  position: absolute;
+}
+
+.post-env-back {
+  inset: 0;
+  z-index: 0;
+  border-radius: 6px;
+  background: linear-gradient(170deg, #f3c0ca, #eaa9b6);
+  box-shadow:
+    0 6px 14px rgba(76, 5, 25, 0.1),
+    0 22px 44px rgba(76, 5, 25, 0.16);
+}
+
+.post-env-flap {
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #f6cdd5, #eeb3bf);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+}
+
+.post-env-letter {
+  z-index: 2;
+  border-radius: 3px;
+  transform-origin: 50% 50%;
+  box-shadow: 0 2px 6px rgba(76, 5, 25, 0.12);
+  background:
+    linear-gradient(to right,
+      transparent 11%,
+      rgba(244, 63, 94, 0.45) 11%,
+      rgba(244, 63, 94, 0.45) calc(11% + 1px),
+      transparent calc(11% + 1px)),
+    repeating-linear-gradient(to bottom, #fefcf8 0 9px, #cfdded 9px 10px);
+}
+
+.post-env-front {
+  inset: 0;
+  z-index: 3;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #fde4e8, #f7c6cf);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+
+.post-env-seal {
+  z-index: 5;
+  filter: drop-shadow(0 3px 4px rgba(76, 5, 25, 0.35));
+}
+
+.post-env-seal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.post-splash {
+  left: 0;
+  top: 0;
+  z-index: 6;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9f1239;
+  opacity: 0;
+}
+
+.post-heart {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #f43f5e;
+}
+
+.post-heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

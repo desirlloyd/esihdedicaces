@@ -1454,8 +1454,75 @@
     </style>
       <link rel="stylesheet" href="assets/desk-motion.css?v=20261205" />
     <script src="assets/desk-motion.js?v=20261205" defer></script>
+    <!-- ANTRE A : loader lank (premye vizit nan sesyon an) + fèy ki poze. Eta a deside anvan premye imaj la. -->
+    <script>
+      (function () {
+        var root = document.documentElement, resolveReady;
+        var intro = window.deskIntro = {
+          loading: false,
+          animate: false,
+          ready: new Promise(function (r) { resolveReady = r; })
+        };
+        intro.finish = function () { root.classList.remove('is-loading'); resolveReady(); };
+        try {
+          intro.animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          intro.loading = intro.animate && !sessionStorage.getItem('dedikas-intro');
+        } catch (e) {}
+        if (intro.animate) root.classList.add('sheet-intro');
+        if (intro.loading) root.classList.add('is-loading'); else resolveReady();
+        // Sekou : si GSAP pa janm rive, paj la pa rete kache
+        setTimeout(function () {
+          intro.finish();
+          root.classList.remove('sheet-intro');
+        }, 9000);
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/sheet-motion.css?v=20261213" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="assets/sheet-motion.js?v=20261213" defer></script>
   </head>
   <body>
+
+    <!-- LOADER : logo a trase ak lank epi kè a ranpli pandan l ap flote -->
+    <div class="intro-loader" id="introLoader" aria-hidden="true">
+      <div class="intro-loader-backdrop"></div>
+      <div class="intro-loader-stage">
+        <div class="intro-loader-float">
+          <svg class="intro-loader-mark" viewBox="0 0 256 256" focusable="false">
+            <defs>
+              <clipPath id="introHeartClip">
+                <path d="M108.24 100.6 A30.84 30.84 0 1 0 53.68 120.31 L101.65 178.03 A8.57 8.57 0 0 0 114.83 178.03 L162.8 120.31 A30.84 30.84 0 1 0 108.24 100.6"/>
+              </clipPath>
+              <linearGradient id="introInkGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e11d48"/>
+                <stop offset="0.45" stop-color="#9f1239"/>
+                <stop offset="1" stop-color="#4c0519"/>
+              </linearGradient>
+            </defs>
+            <!-- Lank lan : de vag ki monte nan kè a -->
+            <g class="intro-ink" clip-path="url(#introHeartClip)">
+              <g class="intro-ink-level" transform="translate(0 194)">
+                <path class="intro-wave" fill="#fb7185" fill-opacity="0.55" d="M0 -6 Q32 -14 64 -6 T128 -6 T192 -6 T256 -6 T320 -6 T384 -6 T448 -6 T512 -6 V220 H0 Z"/>
+                <path class="intro-wave" fill="url(#introInkGrad)" d="M0 0 Q32 -7 64 0 T128 0 T192 0 T256 0 T320 0 T384 0 T448 0 T512 0 V220 H0 Z"/>
+              </g>
+            </g>
+            <!-- Fantòm logo a, answit liy plim nan ki trase sou li -->
+            <g fill="none" stroke="#9f1239" stroke-width="6.43" stroke-linecap="round" stroke-linejoin="round">
+              <g class="intro-ghost">
+                <path d="M108.24 100.6 A30.84 30.84 0 1 0 53.68 120.31 L101.65 178.03 A8.57 8.57 0 0 0 114.83 178.03 L162.8 120.31 A30.84 30.84 0 1 0 108.24 100.6"/>
+                <path d="M108.33 69.74 A43.69 43.69 0 0 0 43.8 128.52 L91.77 186.25 A21.42 21.42 0 0 0 124.71 186.25 L206.63 87.67"/>
+                <path d="M107.95 53.02 A56.54 56.54 0 0 0 33.92 136.73 L81.89 194.46 A34.27 34.27 0 0 0 134.6 194.46 L235.13 73.48"/>
+              </g>
+              <path class="intro-stroke" pathLength="1" d="M108.24 100.6 A30.84 30.84 0 1 0 53.68 120.31 L101.65 178.03 A8.57 8.57 0 0 0 114.83 178.03 L162.8 120.31 A30.84 30.84 0 1 0 108.24 100.6"/>
+              <path class="intro-stroke" pathLength="1" d="M108.33 69.74 A43.69 43.69 0 0 0 43.8 128.52 L91.77 186.25 A21.42 21.42 0 0 0 124.71 186.25 L206.63 87.67"/>
+              <path class="intro-stroke" pathLength="1" d="M107.95 53.02 A56.54 56.54 0 0 0 33.92 136.73 L81.89 194.46 A34.27 34.27 0 0 0 134.6 194.46 L235.13 73.48"/>
+            </g>
+          </svg>
+        </div>
+        <div class="intro-loader-shadow"></div>
+        <p class="intro-loader-label">Ap louvri kaye a… <span class="intro-loader-pct">0</span> %</p>
+      </div>
+    </div>
 
     <div class="page-wrapper">
       <!-- AN-TÈT & AKWÒCH ÉMOSYONÈL (AN KREYÒL AYISYEN) -->
@@ -2132,11 +2199,13 @@
         const fontsReady = document.fonts && document.fonts.ready
           ? Promise.race([document.fonts.ready, wait(1200)])
           : Promise.resolve();
-        fontsReady.then(() => { if (!destroyed) start(); });
+        // Tit la tann tou loader a fini (logo a vin poze nan an-tèt la)
+        const introReady = window.deskIntro && window.deskIntro.ready ? window.deskIntro.ready : null;
+        Promise.all([fontsReady, introReady]).then(() => { if (!destroyed) start(); });
       })();
     </script>
 
     <!-- KONEKSYON FIREBASE -->
-    <script type="module" src="script.js?v=20261205"></script>
+    <script type="module" src="script.js?v=20261213"></script>
   </body>
 </html>

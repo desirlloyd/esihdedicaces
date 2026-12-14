@@ -274,11 +274,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             await sendToSupabase(text);
-            await playPostedMoment();
-            resetForm();
+            // Fèy la pliye nan yon anvlòp sele (GSAP) ; fòmilè a vide pandan fèy la kache
+            const motion = window.sheetMotion;
+            if (motion && motion.canAnimate()) {
+                await motion.playSend({ onHidden: resetForm });
+            } else {
+                await playPostedMoment();
+                resetForm();
+            }
             showSuccess();
         } catch (error) {
             console.error('Erè pandan ekriti nan Supabase :', error);
+            if (window.sheetMotion) window.sheetMotion.playError();
             showSendError(describeError(error));
         } finally {
             setSending(false);
